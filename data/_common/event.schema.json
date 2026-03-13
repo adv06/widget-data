@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Interchange Event",
+  "description": "A system-agnostic event record that can be copied between systems.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "timestamp", "sourceSystem", "category", "type", "payload"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "sourceSystem": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "type": { "type": "string", "minLength": 1 },
+    "severity": {
+      "type": "string",
+      "enum": ["debug", "info", "notice", "warning", "error", "critical"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "correlationId": { "type": "string" },
+    "payload": { "type": "object" }
+  }
+}

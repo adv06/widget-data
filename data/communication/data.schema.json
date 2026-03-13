@@ -1,0 +1,486 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Communication Data",
+  "description": "JSON Schema for communication data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unreadSummary",
+    "recentConversations",
+    "emailInbox",
+    "missedCalls",
+    "slackMentions",
+    "emailFolders",
+    "contactList",
+    "notificationSettings",
+    "recentFiles",
+    "voicemails"
+  ],
+  "properties": {
+    "contactList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "email",
+          "phone",
+          "company",
+          "role",
+          "avatar",
+          "avatarColor",
+          "lastContacted",
+          "isFavorite"
+        ],
+        "properties": {
+          "avatar": {
+            "type": "string"
+          },
+          "avatarColor": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "isFavorite": {
+            "type": "boolean"
+          },
+          "lastContacted": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "emailFolders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "icon",
+          "unreadCount",
+          "totalCount",
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "totalCount": {
+            "type": "integer"
+          },
+          "unreadCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "emailInbox": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sender",
+          "subject",
+          "preview",
+          "time",
+          "unread",
+          "starred",
+          "hasAttachment",
+          "labels",
+          "cc",
+          "replyCount",
+          "threadSize"
+        ],
+        "properties": {
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hasAttachment": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preview": {
+            "type": "string"
+          },
+          "replyCount": {
+            "type": "integer"
+          },
+          "sender": {
+            "type": "string"
+          },
+          "starred": {
+            "type": "boolean"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "threadSize": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          },
+          "unread": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "missedCalls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "number",
+          "time",
+          "type",
+          "hasVoicemail",
+          "voicemailDuration",
+          "voicemailPreview"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "hasVoicemail": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "voicemailDuration": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "voicemailPreview": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "notificationSettings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "appName",
+          "icon",
+          "enabled",
+          "sound",
+          "badge",
+          "lockScreen",
+          "bannerStyle",
+          "quietHours",
+          "grouping"
+        ],
+        "properties": {
+          "appName": {
+            "type": "string"
+          },
+          "badge": {
+            "type": "boolean"
+          },
+          "bannerStyle": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "grouping": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "lockScreen": {
+            "type": "boolean"
+          },
+          "quietHours": {
+            "type": "boolean"
+          },
+          "sound": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "recentConversations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "avatar",
+          "avatarColor",
+          "lastMessage",
+          "time",
+          "unread",
+          "isOnline",
+          "messageCount",
+          "lastSeen",
+          "isMuted",
+          "isPinned"
+        ],
+        "properties": {
+          "avatar": {
+            "type": "string"
+          },
+          "avatarColor": {
+            "type": "string"
+          },
+          "isMuted": {
+            "type": "boolean"
+          },
+          "isOnline": {
+            "type": "boolean"
+          },
+          "isPinned": {
+            "type": "boolean"
+          },
+          "lastMessage": {
+            "type": "string"
+          },
+          "lastSeen": {
+            "type": "string"
+          },
+          "messageCount": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "unread": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "recentFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "sender",
+          "size",
+          "date",
+          "type",
+          "thumbnailUrl"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "thumbnailUrl": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "slackMentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel",
+          "sender",
+          "message",
+          "time",
+          "workspace"
+        ],
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unreadSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalUnread",
+        "messages",
+        "emails",
+        "slackMentions",
+        "missedCalls",
+        "voicemails"
+      ],
+      "properties": {
+        "emails": {
+          "type": "integer"
+        },
+        "messages": {
+          "type": "integer"
+        },
+        "missedCalls": {
+          "type": "integer"
+        },
+        "slackMentions": {
+          "type": "integer"
+        },
+        "totalUnread": {
+          "type": "integer"
+        },
+        "voicemails": {
+          "type": "integer"
+        }
+      }
+    },
+    "voicemails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "caller",
+          "callerNumber",
+          "date",
+          "duration",
+          "isNew",
+          "transcription"
+        ],
+        "properties": {
+          "caller": {
+            "type": "string"
+          },
+          "callerNumber": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "isNew": {
+            "type": "boolean"
+          },
+          "transcription": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

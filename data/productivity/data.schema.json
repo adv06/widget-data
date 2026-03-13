@@ -1,0 +1,598 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Productivity Data",
+  "description": "JSON Schema for productivity data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "todos",
+    "reminders",
+    "habits",
+    "focusTimer",
+    "quickNote",
+    "project",
+    "goals",
+    "timeTracking"
+  ],
+  "properties": {
+    "focusTimer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "totalMinutes",
+        "remainingMinutes",
+        "remainingSeconds",
+        "sessionsCompleted",
+        "sessionsGoal",
+        "totalFocusToday",
+        "currentTask",
+        "breakDuration",
+        "sessionHistory"
+      ],
+      "properties": {
+        "breakDuration": {
+          "type": "integer"
+        },
+        "currentTask": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "remainingMinutes": {
+          "type": "integer"
+        },
+        "remainingSeconds": {
+          "type": "integer"
+        },
+        "sessionHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "duration",
+              "task",
+              "completed"
+            ],
+            "properties": {
+              "completed": {
+                "type": "boolean"
+              },
+              "date": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "task": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sessionsCompleted": {
+          "type": "integer"
+        },
+        "sessionsGoal": {
+          "type": "integer"
+        },
+        "totalFocusToday": {
+          "type": "integer"
+        },
+        "totalMinutes": {
+          "type": "integer"
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "target",
+          "current",
+          "unit",
+          "deadline",
+          "milestones",
+          "progressHistory"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "current": {
+            "type": "number"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "value",
+                "reached"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "reached": {
+                  "type": "boolean"
+                },
+                "value": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "progressHistory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "value"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "target": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "habits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "icon",
+          "currentStreak",
+          "longestStreak",
+          "bestStreak",
+          "completedToday",
+          "completionRate",
+          "weekHistory"
+        ],
+        "properties": {
+          "bestStreak": {
+            "type": "integer"
+          },
+          "completedToday": {
+            "type": "boolean"
+          },
+          "completionRate": {
+            "type": "number"
+          },
+          "currentStreak": {
+            "type": "integer"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "longestStreak": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "weekHistory": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "project": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "status",
+          "progressPct",
+          "totalTasks",
+          "completedTasks",
+          "inProgressTasks",
+          "blockedTasks",
+          "dueDate",
+          "daysRemaining",
+          "milestones",
+          "teamMembers",
+          "recentActivity"
+        ],
+        "properties": {
+          "blockedTasks": {
+            "type": "integer"
+          },
+          "completedTasks": {
+            "type": "integer"
+          },
+          "daysRemaining": {
+            "type": "integer"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "inProgressTasks": {
+            "type": "integer"
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "completed",
+                "date"
+              ],
+              "properties": {
+                "completed": {
+                  "type": "boolean"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "progressPct": {
+            "type": "integer"
+          },
+          "recentActivity": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "user",
+                "action",
+                "target",
+                "timestamp"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "user": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "teamMembers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "role",
+                "avatar"
+              ],
+              "properties": {
+                "avatar": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "totalTasks": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "quickNote": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "preview",
+          "lastEdited",
+          "wordCount"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "lastEdited": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "preview": {
+            "type": "string"
+          },
+          "wordCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "reminders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "time",
+          "recurring",
+          "completed",
+          "location",
+          "notes",
+          "priority"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "recurring": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "time": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timeTracking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "categories"
+        ],
+        "properties": {
+          "categories": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "deepWork",
+              "meetings",
+              "codeReview",
+              "email",
+              "planning",
+              "learning",
+              "admin",
+              "breaks"
+            ],
+            "properties": {
+              "admin": {
+                "type": "number"
+              },
+              "breaks": {
+                "type": "number"
+              },
+              "codeReview": {
+                "type": "number"
+              },
+              "deepWork": {
+                "type": "number"
+              },
+              "email": {
+                "type": "number"
+              },
+              "learning": {
+                "type": "number"
+              },
+              "meetings": {
+                "type": "number"
+              },
+              "planning": {
+                "type": "number"
+              }
+            }
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "todos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "items",
+        "completedCount",
+        "totalCount"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "completed",
+              "priority",
+              "dueTime",
+              "subtasks"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "completed": {
+                "type": "boolean"
+              },
+              "dueTime": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "id": {
+                "type": "integer"
+              },
+              "priority": {
+                "type": "string"
+              },
+              "subtasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "completed"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "completed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "completedCount": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "totalCount": {
+          "type": "integer"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,1650 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "System Data",
+  "description": "JSON Schema for system data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "battery",
+    "connectedDevices",
+    "cpu",
+    "memory",
+    "disk",
+    "network",
+    "uptime",
+    "notifications",
+    "security",
+    "performanceScore"
+  ],
+  "properties": {
+    "battery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "isCharging",
+        "timeRemaining",
+        "health",
+        "cycleCount",
+        "temperature",
+        "temperatureUnit",
+        "wattage",
+        "lastFullCharge",
+        "history",
+        "chargingSessions"
+      ],
+      "properties": {
+        "chargingSessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end",
+              "startLevel",
+              "endLevel",
+              "wattage",
+              "adapter",
+              "energyDelivered",
+              "energyUnit"
+            ],
+            "properties": {
+              "adapter": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "endLevel": {
+                "type": "integer"
+              },
+              "energyDelivered": {
+                "type": "number"
+              },
+              "energyUnit": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "startLevel": {
+                "type": "integer"
+              },
+              "wattage": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "cycleCount": {
+          "type": "integer"
+        },
+        "health": {
+          "type": "integer"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "level",
+              "temperature",
+              "isCharging"
+            ],
+            "properties": {
+              "hour": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "isCharging": {
+                "type": "boolean"
+              },
+              "level": {
+                "type": "integer"
+              },
+              "temperature": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "isCharging": {
+          "type": "boolean"
+        },
+        "lastFullCharge": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "temperatureUnit": {
+          "type": "string"
+        },
+        "timeRemaining": {
+          "type": "string"
+        },
+        "wattage": {
+          "type": "null"
+        }
+      }
+    },
+    "connectedDevices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "battery",
+          "isConnected",
+          "connectionType",
+          "model",
+          "serialNumber",
+          "lastConnected",
+          "firmwareVersion",
+          "ipAddress",
+          "signalStrength",
+          "pairedSince",
+          "dataTransferred",
+          "dataUnit"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "battery": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "connectionType": {
+            "type": "string"
+          },
+          "dataTransferred": {
+            "type": "number"
+          },
+          "dataUnit": {
+            "type": "string"
+          },
+          "firmwareVersion": {
+            "type": "string"
+          },
+          "ipAddress": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "isConnected": {
+            "type": "boolean"
+          },
+          "lastConnected": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "model": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pairedSince": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "serialNumber": {
+            "type": "string"
+          },
+          "signalStrength": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "usage",
+        "cores",
+        "threads",
+        "frequency",
+        "frequencyUnit",
+        "temperature",
+        "temperatureUnit",
+        "topProcesses",
+        "cpuHistory",
+        "perCoreUsage"
+      ],
+      "properties": {
+        "cores": {
+          "type": "integer"
+        },
+        "cpuHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "usage",
+              "temperature",
+              "frequency"
+            ],
+            "properties": {
+              "frequency": {
+                "type": "number"
+              },
+              "hour": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "temperature": {
+                "type": "number"
+              },
+              "usage": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "frequency": {
+          "type": "number"
+        },
+        "frequencyUnit": {
+          "type": "string"
+        },
+        "perCoreUsage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "core",
+              "usage",
+              "type",
+              "temperature",
+              "frequency",
+              "threads"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "core": {
+                "type": "integer"
+              },
+              "frequency": {
+                "type": "number"
+              },
+              "temperature": {
+                "type": "number"
+              },
+              "threads": {
+                "type": "integer"
+              },
+              "usage": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "temperature": {
+          "type": "integer"
+        },
+        "temperatureUnit": {
+          "type": "string"
+        },
+        "threads": {
+          "type": "integer"
+        },
+        "topProcesses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "cpu",
+              "memory",
+              "pid",
+              "threads",
+              "state",
+              "user",
+              "nice",
+              "startTime"
+            ],
+            "properties": {
+              "cpu": {
+                "type": "number"
+              },
+              "memory": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "nice": {
+                "type": "integer"
+              },
+              "pid": {
+                "type": "integer"
+              },
+              "startTime": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "state": {
+                "type": "string"
+              },
+              "threads": {
+                "type": "integer"
+              },
+              "user": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "usage": {
+          "type": "integer"
+        }
+      }
+    },
+    "disk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "used",
+        "available",
+        "unit",
+        "breakdown",
+        "recentFiles",
+        "ioStats"
+      ],
+      "properties": {
+        "available": {
+          "type": "integer"
+        },
+        "breakdown": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "category",
+              "size",
+              "color",
+              "fileCount",
+              "percentOfUsed"
+            ],
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "fileCount": {
+                "type": "integer"
+              },
+              "percentOfUsed": {
+                "type": "number"
+              },
+              "size": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "ioStats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "readSpeed",
+              "writeSpeed",
+              "unit",
+              "iops",
+              "latency",
+              "queueDepth"
+            ],
+            "properties": {
+              "hour": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "iops": {
+                "type": "integer"
+              },
+              "latency": {
+                "type": "number"
+              },
+              "queueDepth": {
+                "type": "number"
+              },
+              "readSpeed": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "writeSpeed": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "recentFiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "path",
+              "size",
+              "sizeUnit",
+              "modified",
+              "type",
+              "owner",
+              "permissions"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "modified": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "name": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "permissions": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number"
+              },
+              "sizeUnit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "total": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "used": {
+          "type": "integer"
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "used",
+        "available",
+        "unit",
+        "swapUsed",
+        "swapTotal",
+        "pressure",
+        "memoryHistory",
+        "processMemory"
+      ],
+      "properties": {
+        "available": {
+          "type": "number"
+        },
+        "memoryHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "used",
+              "swap",
+              "cached",
+              "wired",
+              "compressed",
+              "pressure"
+            ],
+            "properties": {
+              "cached": {
+                "type": "number"
+              },
+              "compressed": {
+                "type": "number"
+              },
+              "hour": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "pressure": {
+                "type": "string"
+              },
+              "swap": {
+                "type": "number"
+              },
+              "used": {
+                "type": "number"
+              },
+              "wired": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "pressure": {
+          "type": "string"
+        },
+        "processMemory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "resident",
+              "virtual",
+              "shared",
+              "unit",
+              "pid",
+              "pageIns",
+              "pageOuts",
+              "compressedSize"
+            ],
+            "properties": {
+              "compressedSize": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "pageIns": {
+                "type": "integer"
+              },
+              "pageOuts": {
+                "type": "integer"
+              },
+              "pid": {
+                "type": "integer"
+              },
+              "resident": {
+                "type": "number"
+              },
+              "shared": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "virtual": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "swapTotal": {
+          "type": "integer"
+        },
+        "swapUsed": {
+          "type": "number"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "used": {
+          "type": "number"
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "ssid",
+        "signalStrength",
+        "ipAddress",
+        "downloadSpeed",
+        "uploadSpeed",
+        "speedUnit",
+        "ping",
+        "pingUnit",
+        "dataUsedToday",
+        "dataUnit",
+        "speedHistory",
+        "connectionLog",
+        "dnsStats",
+        "openPorts"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "connectionLog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "event",
+              "interface",
+              "detail",
+              "severity",
+              "source"
+            ],
+            "properties": {
+              "detail": {
+                "type": "string"
+              },
+              "event": {
+                "type": "string"
+              },
+              "interface": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "dataUnit": {
+          "type": "string"
+        },
+        "dataUsedToday": {
+          "type": "number"
+        },
+        "dnsStats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "totalQueries",
+            "cacheHitRate",
+            "avgResolutionTime",
+            "resolutionUnit",
+            "primaryDNS",
+            "secondaryDNS",
+            "blockedQueries",
+            "topDomains"
+          ],
+          "properties": {
+            "avgResolutionTime": {
+              "type": "number"
+            },
+            "blockedQueries": {
+              "type": "integer"
+            },
+            "cacheHitRate": {
+              "type": "number"
+            },
+            "primaryDNS": {
+              "type": "string"
+            },
+            "resolutionUnit": {
+              "type": "string"
+            },
+            "secondaryDNS": {
+              "type": "string"
+            },
+            "topDomains": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "domain",
+                  "queries"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  },
+                  "queries": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "totalQueries": {
+              "type": "integer"
+            }
+          }
+        },
+        "downloadSpeed": {
+          "type": "number"
+        },
+        "ipAddress": {
+          "type": "string"
+        },
+        "openPorts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "port",
+              "protocol",
+              "service",
+              "state",
+              "pid",
+              "connections",
+              "bytesIn",
+              "bytesOut"
+            ],
+            "properties": {
+              "bytesIn": {
+                "type": "integer"
+              },
+              "bytesOut": {
+                "type": "integer"
+              },
+              "connections": {
+                "type": "integer"
+              },
+              "pid": {
+                "type": "integer"
+              },
+              "port": {
+                "type": "integer"
+              },
+              "protocol": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "ping": {
+          "type": "integer"
+        },
+        "pingUnit": {
+          "type": "string"
+        },
+        "signalStrength": {
+          "type": "integer"
+        },
+        "speedHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "download",
+              "upload",
+              "ping",
+              "jitter",
+              "packetLoss"
+            ],
+            "properties": {
+              "download": {
+                "type": "number"
+              },
+              "hour": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "jitter": {
+                "type": "number"
+              },
+              "packetLoss": {
+                "type": "number"
+              },
+              "ping": {
+                "type": "number"
+              },
+              "upload": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "speedUnit": {
+          "type": "string"
+        },
+        "ssid": {
+          "type": "string"
+        },
+        "uploadSpeed": {
+          "type": "number"
+        }
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "message",
+          "time",
+          "type",
+          "read",
+          "id",
+          "source",
+          "actionable",
+          "priority",
+          "category",
+          "expiresAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "actionable": {
+            "type": "boolean"
+          },
+          "category": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "performanceScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall",
+        "lastRun",
+        "benchmarks",
+        "history"
+      ],
+      "properties": {
+        "benchmarks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cpu",
+            "gpu",
+            "disk",
+            "memory",
+            "network"
+          ],
+          "properties": {
+            "cpu": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "singleCore",
+                "multiCore",
+                "unit",
+                "percentile",
+                "integerOps",
+                "floatOps",
+                "cryptoScore",
+                "compressionScore"
+              ],
+              "properties": {
+                "compressionScore": {
+                  "type": "integer"
+                },
+                "cryptoScore": {
+                  "type": "integer"
+                },
+                "floatOps": {
+                  "type": "integer"
+                },
+                "integerOps": {
+                  "type": "integer"
+                },
+                "multiCore": {
+                  "type": "integer"
+                },
+                "percentile": {
+                  "type": "integer"
+                },
+                "singleCore": {
+                  "type": "integer"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              }
+            },
+            "disk": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sequentialRead",
+                "sequentialWrite",
+                "randomRead",
+                "randomWrite",
+                "unit",
+                "percentile",
+                "fileCreateRate",
+                "fileCreateUnit",
+                "temperature",
+                "wearLevel"
+              ],
+              "properties": {
+                "fileCreateRate": {
+                  "type": "integer"
+                },
+                "fileCreateUnit": {
+                  "type": "string"
+                },
+                "percentile": {
+                  "type": "integer"
+                },
+                "randomRead": {
+                  "type": "integer"
+                },
+                "randomWrite": {
+                  "type": "integer"
+                },
+                "sequentialRead": {
+                  "type": "integer"
+                },
+                "sequentialWrite": {
+                  "type": "integer"
+                },
+                "temperature": {
+                  "type": "integer"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "wearLevel": {
+                  "type": "integer"
+                }
+              }
+            },
+            "gpu": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "compute",
+                "rendering",
+                "unit",
+                "percentile",
+                "metalScore",
+                "openclScore",
+                "shaderUnits",
+                "fillRate",
+                "fillRateUnit"
+              ],
+              "properties": {
+                "compute": {
+                  "type": "integer"
+                },
+                "fillRate": {
+                  "type": "number"
+                },
+                "fillRateUnit": {
+                  "type": "string"
+                },
+                "metalScore": {
+                  "type": "integer"
+                },
+                "openclScore": {
+                  "type": "integer"
+                },
+                "percentile": {
+                  "type": "integer"
+                },
+                "rendering": {
+                  "type": "integer"
+                },
+                "shaderUnits": {
+                  "type": "integer"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              }
+            },
+            "memory": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bandwidth",
+                "bandwidthUnit",
+                "latency",
+                "latencyUnit",
+                "score",
+                "percentile",
+                "copySpeed",
+                "copyUnit",
+                "readSpeed",
+                "writeSpeed"
+              ],
+              "properties": {
+                "bandwidth": {
+                  "type": "number"
+                },
+                "bandwidthUnit": {
+                  "type": "string"
+                },
+                "copySpeed": {
+                  "type": "number"
+                },
+                "copyUnit": {
+                  "type": "string"
+                },
+                "latency": {
+                  "type": "number"
+                },
+                "latencyUnit": {
+                  "type": "string"
+                },
+                "percentile": {
+                  "type": "integer"
+                },
+                "readSpeed": {
+                  "type": "number"
+                },
+                "score": {
+                  "type": "integer"
+                },
+                "writeSpeed": {
+                  "type": "number"
+                }
+              }
+            },
+            "network": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "downloadScore",
+                "uploadScore",
+                "latencyScore",
+                "jitter",
+                "packetLoss",
+                "unit",
+                "percentile",
+                "httpScore",
+                "httpUnit",
+                "throughputScore",
+                "throughputUnit"
+              ],
+              "properties": {
+                "downloadScore": {
+                  "type": "integer"
+                },
+                "httpScore": {
+                  "type": "integer"
+                },
+                "httpUnit": {
+                  "type": "string"
+                },
+                "jitter": {
+                  "type": "number"
+                },
+                "latencyScore": {
+                  "type": "integer"
+                },
+                "packetLoss": {
+                  "type": "number"
+                },
+                "percentile": {
+                  "type": "integer"
+                },
+                "throughputScore": {
+                  "type": "number"
+                },
+                "throughputUnit": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "uploadScore": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "overall",
+              "cpu",
+              "gpu",
+              "disk",
+              "memory",
+              "network"
+            ],
+            "properties": {
+              "cpu": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "disk": {
+                "type": "integer"
+              },
+              "gpu": {
+                "type": "integer"
+              },
+              "memory": {
+                "type": "integer"
+              },
+              "network": {
+                "type": "integer"
+              },
+              "overall": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "lastRun": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "overall": {
+          "type": "integer"
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firewall",
+        "lastScan",
+        "vpn",
+        "certificates"
+      ],
+      "properties": {
+        "certificates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "issuer",
+              "validFrom",
+              "validUntil",
+              "status",
+              "type",
+              "serialNumber",
+              "fingerprint",
+              "keySize",
+              "algorithm"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "algorithm": {
+                "type": "string"
+              },
+              "fingerprint": {
+                "type": "string"
+              },
+              "issuer": {
+                "type": "string"
+              },
+              "keySize": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "serialNumber": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "validFrom": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "validUntil": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "firewall": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "mode",
+            "blockedConnections24h",
+            "allowedConnections24h",
+            "lastBlockedIP",
+            "lastBlockedTime",
+            "rules",
+            "inboundRules",
+            "outboundRules",
+            "stealthMode",
+            "loggingEnabled",
+            "blockedCountries",
+            "allowedApps"
+          ],
+          "properties": {
+            "allowedApps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "inbound",
+                  "outbound"
+                ],
+                "properties": {
+                  "inbound": {
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "outbound": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "allowedConnections24h": {
+              "type": "integer"
+            },
+            "blockedConnections24h": {
+              "type": "integer"
+            },
+            "blockedCountries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "inboundRules": {
+              "type": "integer"
+            },
+            "lastBlockedIP": {
+              "type": "string"
+            },
+            "lastBlockedTime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "loggingEnabled": {
+              "type": "boolean"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "outboundRules": {
+              "type": "integer"
+            },
+            "rules": {
+              "type": "integer"
+            },
+            "stealthMode": {
+              "type": "boolean"
+            }
+          }
+        },
+        "lastScan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "time",
+            "duration",
+            "filesScanned",
+            "threatsFound",
+            "threats",
+            "status"
+          ],
+          "properties": {
+            "duration": {
+              "type": "string"
+            },
+            "filesScanned": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "string"
+            },
+            "threats": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "path",
+                  "severity",
+                  "status",
+                  "detectedAt",
+                  "hash"
+                ],
+                "properties": {
+                  "detectedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "hash": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "severity": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "threatsFound": {
+              "type": "integer"
+            },
+            "time": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "vpn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "lastConnected",
+            "lastDisconnected",
+            "protocol",
+            "server",
+            "publicIP",
+            "bytesTransferred",
+            "tunnelInterface",
+            "localIP",
+            "dns",
+            "cipher",
+            "handshake",
+            "keepAlive",
+            "mtu"
+          ],
+          "properties": {
+            "bytesTransferred": {
+              "type": "integer"
+            },
+            "cipher": {
+              "type": "string"
+            },
+            "dns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "handshake": {
+              "type": "string"
+            },
+            "keepAlive": {
+              "type": "integer"
+            },
+            "lastConnected": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lastDisconnected": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "localIP": {
+              "type": "string"
+            },
+            "mtu": {
+              "type": "integer"
+            },
+            "protocol": {
+              "type": "string"
+            },
+            "publicIP": {
+              "type": "string"
+            },
+            "server": {
+              "type": "string"
+            },
+            "tunnelInterface": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "uptime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device",
+        "lastRestart",
+        "osVersion",
+        "updateAvailable",
+        "updateVersion",
+        "serviceStatus"
+      ],
+      "properties": {
+        "device": {
+          "type": "string"
+        },
+        "lastRestart": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "osVersion": {
+          "type": "string"
+        },
+        "serviceStatus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "status",
+              "uptime",
+              "port",
+              "cpu",
+              "memory",
+              "pid",
+              "restarts",
+              "logPath",
+              "configPath",
+              "version"
+            ],
+            "properties": {
+              "configPath": {
+                "type": "string"
+              },
+              "cpu": {
+                "type": "number"
+              },
+              "logPath": {
+                "type": "string"
+              },
+              "memory": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "pid": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "port": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "restarts": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "uptime": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "updateAvailable": {
+          "type": "boolean"
+        },
+        "updateVersion": {
+          "type": "string"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

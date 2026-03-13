@@ -1,0 +1,765 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Finance Data",
+  "description": "JSON Schema for finance data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stocks",
+    "portfolio",
+    "crypto",
+    "cryptoPortfolio",
+    "bankAccount",
+    "creditCard",
+    "monthlyExpenses"
+  ],
+  "properties": {
+    "bankAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accountName",
+        "accountNumber",
+        "balance",
+        "availableBalance",
+        "pendingTransactions",
+        "lastDeposit",
+        "recentTransactions"
+      ],
+      "properties": {
+        "accountName": {
+          "type": "string"
+        },
+        "accountNumber": {
+          "type": "string"
+        },
+        "availableBalance": {
+          "type": "number"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "lastDeposit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "date",
+            "description"
+          ],
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "integer"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "pendingTransactions": {
+          "type": "integer"
+        },
+        "recentTransactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "amount",
+              "date",
+              "category",
+              "type"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "category": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "creditCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cardName",
+        "lastFour",
+        "currentBalance",
+        "creditLimit",
+        "availableCredit",
+        "minimumPayment",
+        "dueDate",
+        "spentThisMonth",
+        "budgetThisMonth",
+        "spentPct",
+        "rewardPoints",
+        "recentTransactions"
+      ],
+      "properties": {
+        "availableCredit": {
+          "type": "number"
+        },
+        "budgetThisMonth": {
+          "type": "integer"
+        },
+        "cardName": {
+          "type": "string"
+        },
+        "creditLimit": {
+          "type": "integer"
+        },
+        "currentBalance": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "lastFour": {
+          "type": "string"
+        },
+        "minimumPayment": {
+          "type": "integer"
+        },
+        "recentTransactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "amount",
+              "date",
+              "category",
+              "rewardPoints"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "category": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "rewardPoints": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "rewardPoints": {
+          "type": "integer"
+        },
+        "spentPct": {
+          "type": "number"
+        },
+        "spentThisMonth": {
+          "type": "number"
+        }
+      }
+    },
+    "crypto": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "name",
+          "price",
+          "change24h",
+          "changeAmount24h",
+          "high24h",
+          "low24h",
+          "volume24h",
+          "marketCap",
+          "circulatingSupply",
+          "allTimeHigh",
+          "sparkline",
+          "weeklyPriceHistory"
+        ],
+        "properties": {
+          "allTimeHigh": {
+            "type": "number"
+          },
+          "change24h": {
+            "type": "number"
+          },
+          "changeAmount24h": {
+            "type": "number"
+          },
+          "circulatingSupply": {
+            "type": "string"
+          },
+          "high24h": {
+            "type": "number"
+          },
+          "low24h": {
+            "type": "number"
+          },
+          "marketCap": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "sparkline": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "volume24h": {
+            "type": "string"
+          },
+          "weeklyPriceHistory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+              ],
+              "properties": {
+                "close": {
+                  "type": "number"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "high": {
+                  "type": "number"
+                },
+                "low": {
+                  "type": "number"
+                },
+                "open": {
+                  "type": "number"
+                },
+                "volume": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cryptoPortfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalBalance",
+        "change24h",
+        "changeAmount24h",
+        "totalInvested",
+        "totalGain",
+        "totalGainPct",
+        "lastUpdated",
+        "exchange",
+        "holdings"
+      ],
+      "properties": {
+        "change24h": {
+          "type": "number"
+        },
+        "changeAmount24h": {
+          "type": "number"
+        },
+        "exchange": {
+          "type": "string"
+        },
+        "holdings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "symbol",
+              "amount",
+              "value",
+              "allocation",
+              "avgCost",
+              "gain",
+              "gainPct"
+            ],
+            "properties": {
+              "allocation": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "avgCost": {
+                "type": "number"
+              },
+              "gain": {
+                "type": "number"
+              },
+              "gainPct": {
+                "type": "number"
+              },
+              "symbol": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "totalBalance": {
+          "type": "number"
+        },
+        "totalGain": {
+          "type": "number"
+        },
+        "totalGainPct": {
+          "type": "number"
+        },
+        "totalInvested": {
+          "type": "integer"
+        }
+      }
+    },
+    "monthlyExpenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "month",
+        "totalSpent",
+        "totalBudget",
+        "remaining",
+        "spentPct",
+        "categories"
+      ],
+      "properties": {
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "amount",
+              "budget",
+              "pct",
+              "color",
+              "history"
+            ],
+            "properties": {
+              "amount": {
+                "type": "number"
+              },
+              "budget": {
+                "type": "integer"
+              },
+              "color": {
+                "type": "string"
+              },
+              "history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "month",
+                    "amount"
+                  ],
+                  "properties": {
+                    "amount": {
+                      "type": "number"
+                    },
+                    "month": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "pct": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "month": {
+          "type": "string"
+        },
+        "remaining": {
+          "type": "number"
+        },
+        "spentPct": {
+          "type": "number"
+        },
+        "totalBudget": {
+          "type": "integer"
+        },
+        "totalSpent": {
+          "type": "number"
+        }
+      }
+    },
+    "portfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "totalValue",
+        "totalCost",
+        "dayChange",
+        "dayChangePct",
+        "totalReturn",
+        "totalReturnPct",
+        "lastUpdated",
+        "holdings",
+        "historicalValue"
+      ],
+      "properties": {
+        "dayChange": {
+          "type": "number"
+        },
+        "dayChangePct": {
+          "type": "number"
+        },
+        "historicalValue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "value"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "holdings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ticker",
+              "shares",
+              "avgCost",
+              "currentValue",
+              "gain",
+              "gainPct",
+              "allocation"
+            ],
+            "properties": {
+              "allocation": {
+                "type": "number"
+              },
+              "avgCost": {
+                "type": "number"
+              },
+              "currentValue": {
+                "type": "number"
+              },
+              "gain": {
+                "type": "number"
+              },
+              "gainPct": {
+                "type": "number"
+              },
+              "shares": {
+                "type": "integer"
+              },
+              "ticker": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "name": {
+          "type": "string"
+        },
+        "totalCost": {
+          "type": "integer"
+        },
+        "totalReturn": {
+          "type": "number"
+        },
+        "totalReturnPct": {
+          "type": "number"
+        },
+        "totalValue": {
+          "type": "number"
+        }
+      }
+    },
+    "stocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker",
+          "name",
+          "price",
+          "previousClose",
+          "dayChange",
+          "dayChangePct",
+          "open",
+          "high",
+          "low",
+          "volume",
+          "marketCap",
+          "peRatio",
+          "dividendYield",
+          "fiftyTwoWeekHigh",
+          "fiftyTwoWeekLow",
+          "sparkline",
+          "earnings",
+          "analystRatings"
+        ],
+        "properties": {
+          "analystRatings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "buy",
+              "hold",
+              "sell",
+              "consensusRating",
+              "priceTarget",
+              "highTarget",
+              "lowTarget"
+            ],
+            "properties": {
+              "buy": {
+                "type": "integer"
+              },
+              "consensusRating": {
+                "type": "string"
+              },
+              "highTarget": {
+                "type": "integer"
+              },
+              "hold": {
+                "type": "integer"
+              },
+              "lowTarget": {
+                "type": "integer"
+              },
+              "priceTarget": {
+                "type": "number"
+              },
+              "sell": {
+                "type": "integer"
+              }
+            }
+          },
+          "dayChange": {
+            "type": "number"
+          },
+          "dayChangePct": {
+            "type": "number"
+          },
+          "dividendYield": {
+            "type": "number"
+          },
+          "earnings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lastQuarterEPS",
+              "estimatedEPS",
+              "surprise",
+              "nextEarningsDate",
+              "quarterlyEPS",
+              "annualRevenue"
+            ],
+            "properties": {
+              "annualRevenue": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "year",
+                    "revenue"
+                  ],
+                  "properties": {
+                    "revenue": {
+                      "type": "integer"
+                    },
+                    "year": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "estimatedEPS": {
+                "type": "number"
+              },
+              "lastQuarterEPS": {
+                "type": "number"
+              },
+              "nextEarningsDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "quarterlyEPS": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "quarter",
+                    "actual",
+                    "estimate"
+                  ],
+                  "properties": {
+                    "actual": {
+                      "type": "number"
+                    },
+                    "estimate": {
+                      "type": "number"
+                    },
+                    "quarter": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "surprise": {
+                "type": "number"
+              }
+            }
+          },
+          "fiftyTwoWeekHigh": {
+            "type": "number"
+          },
+          "fiftyTwoWeekLow": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "marketCap": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "open": {
+            "type": "number"
+          },
+          "peRatio": {
+            "type": "number"
+          },
+          "previousClose": {
+            "type": "number"
+          },
+          "price": {
+            "type": "number"
+          },
+          "sparkline": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "ticker": {
+            "type": "string"
+          },
+          "volume": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

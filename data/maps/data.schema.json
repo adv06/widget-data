@@ -1,0 +1,585 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Maps Data",
+  "description": "JSON Schema for maps data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "currentLocation",
+    "navigation",
+    "etaToDestinations",
+    "nearbyRestaurants",
+    "nearbyGasStations",
+    "savedPlaces",
+    "nearbyATMs",
+    "nearbyPharmacies",
+    "recentSearches",
+    "routeHistory",
+    "trafficCameras",
+    "publicTransitStops"
+  ],
+  "properties": {
+    "currentLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon",
+        "address",
+        "neighborhood",
+        "lastUpdated"
+      ],
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "lastUpdated": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "neighborhood": {
+          "type": "string"
+        }
+      }
+    },
+    "etaToDestinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "address",
+          "eta",
+          "distance",
+          "icon"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "eta": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "destination",
+        "destinationAddress",
+        "eta",
+        "duration",
+        "distance",
+        "distanceUnit",
+        "via",
+        "trafficDelay",
+        "steps"
+      ],
+      "properties": {
+        "destination": {
+          "type": "string"
+        },
+        "destinationAddress": {
+          "type": "string"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "distanceUnit": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "eta": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "instruction",
+              "distance",
+              "duration",
+              "lat",
+              "lon"
+            ],
+            "properties": {
+              "distance": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "string"
+              },
+              "instruction": {
+                "type": "string"
+              },
+              "lat": {
+                "type": "number"
+              },
+              "lon": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "trafficDelay": {
+          "type": "integer"
+        },
+        "via": {
+          "type": "string"
+        }
+      }
+    },
+    "nearbyATMs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bankName",
+          "address",
+          "distance",
+          "lat",
+          "lon",
+          "features"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "bankName": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "nearbyGasStations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "address",
+          "distance",
+          "regular",
+          "midgrade",
+          "premium",
+          "diesel",
+          "e85",
+          "lastUpdated"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "diesel": {
+            "type": "number"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "e85": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "lastUpdated": {
+            "type": "string"
+          },
+          "midgrade": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "premium": {
+            "type": "number"
+          },
+          "regular": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "nearbyPharmacies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "address",
+          "distance",
+          "phone",
+          "hours",
+          "pharmacyHours",
+          "isOpen",
+          "hasDriveThrough"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "hasDriveThrough": {
+            "type": "boolean"
+          },
+          "hours": {
+            "type": "string"
+          },
+          "isOpen": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pharmacyHours": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nearbyRestaurants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "cuisine",
+          "rating",
+          "reviewCount",
+          "priceLevel",
+          "distance",
+          "walkTime",
+          "isOpen",
+          "address",
+          "phone",
+          "hours",
+          "topReviews"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "cuisine": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "string"
+          },
+          "isOpen": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "priceLevel": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "reviewCount": {
+            "type": "integer"
+          },
+          "topReviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "author",
+                "rating",
+                "text",
+                "date"
+              ],
+              "properties": {
+                "author": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rating": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "walkTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "publicTransitStops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "distance",
+          "walkTime",
+          "linesServed",
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "linesServed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lon": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "walkTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recentSearches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query",
+          "timestamp",
+          "lat",
+          "lon"
+        ],
+        "properties": {
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "query": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "routeHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "destination",
+          "duration",
+          "distance",
+          "date"
+        ],
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "savedPlaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "address",
+          "icon",
+          "lat",
+          "lon",
+          "visitCount",
+          "lastVisited",
+          "notes"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "lastVisited": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "visitCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "trafficCameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "lat",
+          "lon",
+          "status",
+          "lastFrame"
+        ],
+        "properties": {
+          "lastFrame": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,713 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Calendar Data",
+  "description": "JSON Schema for calendar data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "today",
+    "nextEvent",
+    "todayAgenda",
+    "upcomingEvents",
+    "monthView",
+    "weekView",
+    "dailyTimeline",
+    "recurringEvents",
+    "calendars",
+    "meetingAlert",
+    "eventHistory",
+    "availability"
+  ],
+  "properties": {
+    "availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timezone",
+        "businessHoursStart",
+        "businessHoursEnd",
+        "slotDurationMinutes",
+        "days"
+      ],
+      "properties": {
+        "businessHoursEnd": {
+          "type": "string"
+        },
+        "businessHoursStart": {
+          "type": "string"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "dayName",
+              "slots"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "dayName": {
+                "type": "string"
+              },
+              "slots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "start",
+                    "end",
+                    "available"
+                  ],
+                  "properties": {
+                    "available": {
+                      "type": "boolean"
+                    },
+                    "end": {
+                      "type": "string"
+                    },
+                    "event": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "slotDurationMinutes": {
+          "type": "integer"
+        },
+        "timezone": {
+          "type": "string"
+        }
+      }
+    },
+    "calendars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "color",
+          "visible",
+          "eventCount",
+          "description",
+          "owner",
+          "shared",
+          "sharedWith"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "eventCount": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "sharedWith": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "dailyTimeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "startHour",
+          "endHour",
+          "title",
+          "color"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "endHour": {
+            "type": "number"
+          },
+          "startHour": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "eventHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "scheduledStart",
+          "scheduledEnd",
+          "actualStart",
+          "actualEnd",
+          "calendar",
+          "color",
+          "status",
+          "notes",
+          "actionItems"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "actionItems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actualEnd": {
+            "type": "string"
+          },
+          "actualStart": {
+            "type": "string"
+          },
+          "calendar": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "scheduledEnd": {
+            "type": "string"
+          },
+          "scheduledStart": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "meetingAlert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "startTime",
+        "minutesUntil",
+        "location",
+        "organizer",
+        "joinUrl",
+        "upcomingAlerts"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "joinUrl": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "minutesUntil": {
+          "type": "integer"
+        },
+        "organizer": {
+          "type": "string"
+        },
+        "startTime": {
+          "type": "string"
+        },
+        "upcomingAlerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "startTime",
+              "minutesUntil",
+              "location",
+              "organizer",
+              "joinUrl"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "joinUrl": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "location": {
+                "type": "string"
+              },
+              "minutesUntil": {
+                "type": "integer"
+              },
+              "organizer": {
+                "type": "string"
+              },
+              "startTime": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "monthView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "month",
+        "year",
+        "firstDayOfWeek",
+        "daysInMonth",
+        "startOffset",
+        "highlightedDays"
+      ],
+      "properties": {
+        "daysInMonth": {
+          "type": "integer"
+        },
+        "firstDayOfWeek": {
+          "type": "integer"
+        },
+        "highlightedDays": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "day",
+              "events",
+              "color"
+            ],
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "day": {
+                "type": "integer"
+              },
+              "events": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "month": {
+          "type": "string"
+        },
+        "startOffset": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer"
+        }
+      }
+    },
+    "nextEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "startTime",
+        "endTime",
+        "location",
+        "calendar",
+        "color",
+        "minutesUntil",
+        "isAllDay",
+        "attendees",
+        "notes"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "attendees": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calendar": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "endTime": {
+          "type": "string"
+        },
+        "isAllDay": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string"
+        },
+        "minutesUntil": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "startTime": {
+          "type": "string"
+        }
+      }
+    },
+    "recurringEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "startTime",
+          "endTime",
+          "calendar",
+          "color",
+          "location",
+          "recurrence"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "calendar": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "recurrence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frequency",
+              "daysOfWeek",
+              "interval",
+              "startDate",
+              "endDate",
+              "exceptions"
+            ],
+            "properties": {
+              "dayOfMonth": {
+                "type": "integer"
+              },
+              "daysOfWeek": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date"
+                  }
+                ]
+              },
+              "exceptions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "frequency": {
+                "type": "string"
+              },
+              "interval": {
+                "type": "integer"
+              },
+              "startDate": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "startTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "today": {
+      "type": "string",
+      "format": "date"
+    },
+    "todayAgenda": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "startTime",
+          "endTime",
+          "location",
+          "calendar",
+          "color",
+          "isAllDay",
+          "status",
+          "attendees",
+          "notes",
+          "conferenceUrl"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "calendar": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "conferenceUrl": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "isAllDay": {
+            "type": "boolean"
+          },
+          "location": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "upcomingEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "startTime",
+          "endTime",
+          "date",
+          "calendar",
+          "color",
+          "location"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "calendar": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "weekView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weekStart",
+        "weekEnd",
+        "days"
+      ],
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "dayName",
+              "events"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "dayName": {
+                "type": "string"
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "startTime",
+                    "endTime",
+                    "calendar",
+                    "color"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "calendar": {
+                      "type": "string"
+                    },
+                    "color": {
+                      "type": "string"
+                    },
+                    "endTime": {
+                      "type": "string"
+                    },
+                    "startTime": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "weekEnd": {
+          "type": "string",
+          "format": "date"
+        },
+        "weekStart": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

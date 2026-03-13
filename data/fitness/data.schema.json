@@ -1,0 +1,1345 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fitness Data",
+  "description": "JSON Schema for fitness data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "steps",
+    "activityRings",
+    "calories",
+    "latestRun",
+    "latestWorkout",
+    "weeklyWorkouts",
+    "dailyActivity",
+    "runningHistory",
+    "personalRecords",
+    "bodyMeasurements",
+    "heartRate",
+    "sleep",
+    "goals"
+  ],
+  "properties": {
+    "activityRings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "move",
+        "exercise",
+        "stand",
+        "history"
+      ],
+      "properties": {
+        "exercise": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "goal",
+            "unit",
+            "pct",
+            "color"
+          ],
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "current": {
+              "type": "integer"
+            },
+            "goal": {
+              "type": "integer"
+            },
+            "pct": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "move",
+              "exercise",
+              "stand"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "exercise": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "current",
+                  "goal",
+                  "pct"
+                ],
+                "properties": {
+                  "current": {
+                    "type": "integer"
+                  },
+                  "goal": {
+                    "type": "integer"
+                  },
+                  "pct": {
+                    "type": "number"
+                  }
+                }
+              },
+              "move": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "current",
+                  "goal",
+                  "pct"
+                ],
+                "properties": {
+                  "current": {
+                    "type": "integer"
+                  },
+                  "goal": {
+                    "type": "integer"
+                  },
+                  "pct": {
+                    "type": "number"
+                  }
+                }
+              },
+              "stand": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "current",
+                  "goal",
+                  "pct"
+                ],
+                "properties": {
+                  "current": {
+                    "type": "integer"
+                  },
+                  "goal": {
+                    "type": "integer"
+                  },
+                  "pct": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "goal",
+            "unit",
+            "pct",
+            "color"
+          ],
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "current": {
+              "type": "integer"
+            },
+            "goal": {
+              "type": "integer"
+            },
+            "pct": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "stand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "goal",
+            "unit",
+            "pct",
+            "color"
+          ],
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "current": {
+              "type": "integer"
+            },
+            "goal": {
+              "type": "integer"
+            },
+            "pct": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "bodyMeasurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentWeight",
+        "weightUnit",
+        "currentBodyFat",
+        "bodyFatUnit",
+        "currentMuscleMass",
+        "muscleMassUnit",
+        "height",
+        "heightUnit",
+        "bmi",
+        "history"
+      ],
+      "properties": {
+        "bmi": {
+          "type": "number"
+        },
+        "bodyFatUnit": {
+          "type": "string"
+        },
+        "currentBodyFat": {
+          "type": "number"
+        },
+        "currentMuscleMass": {
+          "type": "number"
+        },
+        "currentWeight": {
+          "type": "number"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "heightUnit": {
+          "type": "string"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "weight",
+              "bodyFat",
+              "muscleMass"
+            ],
+            "properties": {
+              "bodyFat": {
+                "type": "number"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "muscleMass": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "muscleMassUnit": {
+          "type": "string"
+        },
+        "weightUnit": {
+          "type": "string"
+        }
+      }
+    },
+    "calories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active",
+        "resting",
+        "total",
+        "goal",
+        "consumed",
+        "netBalance",
+        "hourly"
+      ],
+      "properties": {
+        "active": {
+          "type": "integer"
+        },
+        "consumed": {
+          "type": "integer"
+        },
+        "goal": {
+          "type": "integer"
+        },
+        "hourly": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "active",
+              "resting"
+            ],
+            "properties": {
+              "active": {
+                "type": "integer"
+              },
+              "hour": {
+                "type": "string"
+              },
+              "resting": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "netBalance": {
+          "type": "integer"
+        },
+        "resting": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      }
+    },
+    "dailyActivity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "steps",
+          "calories",
+          "activeMin",
+          "distance",
+          "floors",
+          "standHours",
+          "restingHeartRate",
+          "sleepHours",
+          "vo2MaxEstimate"
+        ],
+        "properties": {
+          "activeMin": {
+            "type": "integer"
+          },
+          "calories": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "distance": {
+            "type": "number"
+          },
+          "floors": {
+            "type": "integer"
+          },
+          "nutrition": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "breakfast",
+              "lunch",
+              "dinner",
+              "snacks",
+              "water_oz"
+            ],
+            "properties": {
+              "breakfast": {
+                "type": "integer"
+              },
+              "dinner": {
+                "type": "integer"
+              },
+              "lunch": {
+                "type": "integer"
+              },
+              "snacks": {
+                "type": "integer"
+              },
+              "water_oz": {
+                "type": "integer"
+              }
+            }
+          },
+          "restingHeartRate": {
+            "type": "integer"
+          },
+          "sleepHours": {
+            "type": "number"
+          },
+          "standHours": {
+            "type": "integer"
+          },
+          "steps": {
+            "type": "integer"
+          },
+          "vo2MaxEstimate": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moveGoalStreak",
+        "exerciseGoalStreak",
+        "standGoalStreak",
+        "allRingsClosedStreak",
+        "longestAllRingsStreak",
+        "weeklyExerciseDays",
+        "monthlyRunningMiles",
+        "monthlyStrengthSessions"
+      ],
+      "properties": {
+        "allRingsClosedStreak": {
+          "type": "integer"
+        },
+        "exerciseGoalStreak": {
+          "type": "integer"
+        },
+        "longestAllRingsStreak": {
+          "type": "integer"
+        },
+        "monthlyRunningMiles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "goal"
+          ],
+          "properties": {
+            "current": {
+              "type": "number"
+            },
+            "goal": {
+              "type": "integer"
+            }
+          }
+        },
+        "monthlyStrengthSessions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "goal"
+          ],
+          "properties": {
+            "current": {
+              "type": "integer"
+            },
+            "goal": {
+              "type": "integer"
+            }
+          }
+        },
+        "moveGoalStreak": {
+          "type": "integer"
+        },
+        "standGoalStreak": {
+          "type": "integer"
+        },
+        "weeklyExerciseDays": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "goal"
+          ],
+          "properties": {
+            "current": {
+              "type": "integer"
+            },
+            "goal": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "heartRate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "resting",
+        "max",
+        "restingTrend",
+        "todayReadings"
+      ],
+      "properties": {
+        "current": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "resting": {
+          "type": "integer"
+        },
+        "restingTrend": {
+          "type": "string"
+        },
+        "todayReadings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "bpm",
+              "context"
+            ],
+            "properties": {
+              "bpm": {
+                "type": "integer"
+              },
+              "context": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "latestRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "startTime",
+        "duration",
+        "durationSeconds",
+        "distance",
+        "distanceUnit",
+        "avgPace",
+        "bestPace",
+        "avgHeartRate",
+        "maxHeartRate",
+        "cadence",
+        "elevation",
+        "calories",
+        "heartRateZones",
+        "splits",
+        "route",
+        "routeCoordinates"
+      ],
+      "properties": {
+        "avgHeartRate": {
+          "type": "integer"
+        },
+        "avgPace": {
+          "type": "string"
+        },
+        "bestPace": {
+          "type": "string"
+        },
+        "cadence": {
+          "type": "integer"
+        },
+        "calories": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "distanceUnit": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "elevation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gain",
+            "loss",
+            "unit"
+          ],
+          "properties": {
+            "gain": {
+              "type": "integer"
+            },
+            "loss": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "heartRateZones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "zone",
+              "label",
+              "minBpm",
+              "maxBpm",
+              "minutes",
+              "pct"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "maxBpm": {
+                "type": "integer"
+              },
+              "minBpm": {
+                "type": "integer"
+              },
+              "minutes": {
+                "type": "number"
+              },
+              "pct": {
+                "type": "number"
+              },
+              "zone": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "maxHeartRate": {
+          "type": "integer"
+        },
+        "route": {
+          "type": "string"
+        },
+        "routeCoordinates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lat",
+              "lon",
+              "elevationFt"
+            ],
+            "properties": {
+              "elevationFt": {
+                "type": "integer"
+              },
+              "lat": {
+                "type": "number"
+              },
+              "lon": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "splits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mile",
+              "pace",
+              "elevation",
+              "avgHeartRate",
+              "cadence"
+            ],
+            "properties": {
+              "avgHeartRate": {
+                "type": "integer"
+              },
+              "cadence": {
+                "type": "integer"
+              },
+              "elevation": {
+                "type": "integer"
+              },
+              "mile": {
+                "type": "integer"
+              },
+              "pace": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "startTime": {
+          "type": "string"
+        }
+      }
+    },
+    "latestWorkout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "date",
+        "duration",
+        "durationSeconds",
+        "calories",
+        "avgHeartRate",
+        "maxHeartRate",
+        "exercises"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "avgHeartRate": {
+          "type": "integer"
+        },
+        "calories": {
+          "type": "integer"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "muscleGroup",
+              "sets"
+            ],
+            "properties": {
+              "muscleGroup": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "set",
+                    "reps",
+                    "weight",
+                    "unit",
+                    "restSec"
+                  ],
+                  "properties": {
+                    "durationSec": {
+                      "type": "integer"
+                    },
+                    "reps": {
+                      "type": "integer"
+                    },
+                    "restSec": {
+                      "type": "integer"
+                    },
+                    "set": {
+                      "type": "integer"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "weight": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "maxHeartRate": {
+          "type": "integer"
+        }
+      }
+    },
+    "personalRecords": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "value",
+          "unit",
+          "date",
+          "details"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "details": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "runningHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "distance",
+          "distanceUnit",
+          "duration",
+          "durationSeconds",
+          "avgPace",
+          "calories",
+          "avgHeartRate",
+          "route",
+          "weather",
+          "splits",
+          "heartRateZones",
+          "elevation"
+        ],
+        "properties": {
+          "avgHeartRate": {
+            "type": "integer"
+          },
+          "avgPace": {
+            "type": "string"
+          },
+          "calories": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "distance": {
+            "type": "number"
+          },
+          "distanceUnit": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "durationSeconds": {
+            "type": "integer"
+          },
+          "elevation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gain",
+              "loss",
+              "unit"
+            ],
+            "properties": {
+              "gain": {
+                "type": "integer"
+              },
+              "loss": {
+                "type": "integer"
+              },
+              "unit": {
+                "type": "string"
+              }
+            }
+          },
+          "heartRateZones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "zone",
+                "label",
+                "minBpm",
+                "maxBpm",
+                "minutes",
+                "pct"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "maxBpm": {
+                  "type": "integer"
+                },
+                "minBpm": {
+                  "type": "integer"
+                },
+                "minutes": {
+                  "type": "number"
+                },
+                "pct": {
+                  "type": "number"
+                },
+                "zone": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "route": {
+            "type": "string"
+          },
+          "splits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mile",
+                "pace",
+                "elevation",
+                "avgHeartRate",
+                "cadence"
+              ],
+              "properties": {
+                "avgHeartRate": {
+                  "type": "integer"
+                },
+                "cadence": {
+                  "type": "integer"
+                },
+                "elevation": {
+                  "type": "integer"
+                },
+                "mile": {
+                  "type": "integer"
+                },
+                "pace": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "weather": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sleep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lastNight",
+        "weeklyAverage",
+        "history"
+      ],
+      "properties": {
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "totalHours",
+              "sleepScore",
+              "deep_pct",
+              "rem_pct"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "deep_pct": {
+                "type": "number"
+              },
+              "rem_pct": {
+                "type": "number"
+              },
+              "sleepScore": {
+                "type": "integer"
+              },
+              "totalHours": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "lastNight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "date",
+            "bedtime",
+            "wakeTime",
+            "totalHours",
+            "stages",
+            "heartRateDuringSleep",
+            "respiratoryRate",
+            "sleepScore"
+          ],
+          "properties": {
+            "bedtime": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "heartRateDuringSleep": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "avg",
+                "min",
+                "max"
+              ],
+              "properties": {
+                "avg": {
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "integer"
+                },
+                "min": {
+                  "type": "integer"
+                }
+              }
+            },
+            "respiratoryRate": {
+              "type": "number"
+            },
+            "sleepScore": {
+              "type": "integer"
+            },
+            "stages": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "awake",
+                "rem",
+                "light",
+                "deep"
+              ],
+              "properties": {
+                "awake": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "minutes",
+                    "pct"
+                  ],
+                  "properties": {
+                    "minutes": {
+                      "type": "integer"
+                    },
+                    "pct": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "deep": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "minutes",
+                    "pct"
+                  ],
+                  "properties": {
+                    "minutes": {
+                      "type": "integer"
+                    },
+                    "pct": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "light": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "minutes",
+                    "pct"
+                  ],
+                  "properties": {
+                    "minutes": {
+                      "type": "integer"
+                    },
+                    "pct": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "rem": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "minutes",
+                    "pct"
+                  ],
+                  "properties": {
+                    "minutes": {
+                      "type": "integer"
+                    },
+                    "pct": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            "totalHours": {
+              "type": "number"
+            },
+            "wakeTime": {
+              "type": "string"
+            }
+          }
+        },
+        "weeklyAverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "totalHours",
+            "bedtime",
+            "wakeTime",
+            "sleepScore"
+          ],
+          "properties": {
+            "bedtime": {
+              "type": "string"
+            },
+            "sleepScore": {
+              "type": "integer"
+            },
+            "totalHours": {
+              "type": "number"
+            },
+            "wakeTime": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "goal",
+        "progressPct",
+        "distance",
+        "distanceUnit",
+        "floors",
+        "hourly"
+      ],
+      "properties": {
+        "current": {
+          "type": "integer"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "distanceUnit": {
+          "type": "string"
+        },
+        "floors": {
+          "type": "integer"
+        },
+        "goal": {
+          "type": "integer"
+        },
+        "hourly": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "steps"
+            ],
+            "properties": {
+              "hour": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "progressPct": {
+          "type": "number"
+        }
+      }
+    },
+    "weeklyWorkouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "day",
+          "date",
+          "type",
+          "duration",
+          "calories",
+          "avgHeartRate",
+          "notes"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "avgHeartRate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "avgPace": {
+            "type": "string"
+          },
+          "calories": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "day": {
+            "type": "string"
+          },
+          "distance": {
+            "type": "number"
+          },
+          "distanceUnit": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "integer"
+          },
+          "exerciseCount": {
+            "type": "integer"
+          },
+          "intervals": {
+            "type": "integer"
+          },
+          "muscleGroups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "restSec": {
+            "type": "integer"
+          },
+          "route": {
+            "type": "string"
+          },
+          "totalVolume": {
+            "type": "integer"
+          },
+          "volumeUnit": {
+            "type": "string"
+          },
+          "workSec": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

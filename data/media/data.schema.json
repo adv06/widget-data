@@ -1,0 +1,1956 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Media Data",
+  "description": "JSON Schema for media data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nowPlaying",
+    "recentlyPlayed",
+    "recommendedPlaylist",
+    "podcast",
+    "podcastEpisodes",
+    "photoMemory",
+    "photoGallery",
+    "listeningHistory",
+    "audioSettings",
+    "equalizerPresets",
+    "photoMemories",
+    "playlistTracks",
+    "moods",
+    "topGenres",
+    "userStats",
+    "recommendations",
+    "playlists",
+    "artistProfiles",
+    "weeklyListeningStats",
+    "podcastSubscriptions",
+    "queue",
+    "recentAlbums",
+    "concertHistory",
+    "audioDevices",
+    "sleepSounds",
+    "radioStations",
+    "yearInReview2025",
+    "socialListening",
+    "videoHistory",
+    "downloadedForOffline",
+    "scrobbleHistory",
+    "storageUsage",
+    "musicVideos",
+    "crossfadeSettings",
+    "socialProfiles",
+    "listenLater",
+    "playbackHistory",
+    "karaoke",
+    "soundEffects",
+    "vinylCollection"
+  ],
+  "properties": {
+    "artistProfiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "genres",
+          "monthlyListeners",
+          "followers",
+          "topTracks",
+          "albums",
+          "bio"
+        ],
+        "properties": {
+          "albums": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "trackCount",
+                "rating"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": "number"
+                },
+                "trackCount": {
+                  "type": "integer"
+                },
+                "year": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "bio": {
+            "type": "string"
+          },
+          "followers": {
+            "type": "integer"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "monthlyListeners": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "topTracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "playCount",
+                "duration"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "duration": {
+                  "type": "string"
+                },
+                "playCount": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "audioDevices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "connected",
+          "battery",
+          "noiseCancel",
+          "spatialAudio",
+          "lastUsed"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "battery": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "connected": {
+            "type": "boolean"
+          },
+          "lastUsed": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "noiseCancel": {
+            "type": "boolean"
+          },
+          "spatialAudio": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "audioSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "volume",
+        "bass",
+        "treble",
+        "midrange",
+        "spatialAudio",
+        "dolbyAtmos",
+        "equalizerEnabled",
+        "equalizerPreset",
+        "crossfadeEnabled",
+        "crossfadeDuration",
+        "normalizationEnabled",
+        "nocturneMode",
+        "soundProfile",
+        "autoPlayEnabled",
+        "loudnessNormalization",
+        "gaplessPlayback",
+        "crossfadeType",
+        "audioFormat",
+        "bitrate"
+      ],
+      "properties": {
+        "audioFormat": {
+          "type": "string"
+        },
+        "autoPlayEnabled": {
+          "type": "boolean"
+        },
+        "bass": {
+          "type": "integer"
+        },
+        "bitrate": {
+          "type": "string"
+        },
+        "crossfadeDuration": {
+          "type": "integer"
+        },
+        "crossfadeEnabled": {
+          "type": "boolean"
+        },
+        "crossfadeType": {
+          "type": "string"
+        },
+        "dolbyAtmos": {
+          "type": "boolean"
+        },
+        "equalizerEnabled": {
+          "type": "boolean"
+        },
+        "equalizerPreset": {
+          "type": "string"
+        },
+        "gaplessPlayback": {
+          "type": "boolean"
+        },
+        "loudnessNormalization": {
+          "type": "boolean"
+        },
+        "midrange": {
+          "type": "integer"
+        },
+        "nocturneMode": {
+          "type": "boolean"
+        },
+        "normalizationEnabled": {
+          "type": "boolean"
+        },
+        "soundProfile": {
+          "type": "string"
+        },
+        "spatialAudio": {
+          "type": "boolean"
+        },
+        "treble": {
+          "type": "integer"
+        },
+        "volume": {
+          "type": "integer"
+        }
+      }
+    },
+    "concertHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artist",
+          "venue",
+          "city",
+          "date",
+          "rating",
+          "highlights"
+        ],
+        "properties": {
+          "artist": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rating": {
+            "type": "integer"
+          },
+          "venue": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "crossfadeSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "duration",
+        "excludeCompilations",
+        "excludeLive",
+        "smartCrossfade",
+        "gaplessAlbums"
+      ],
+      "properties": {
+        "duration": {
+          "type": "integer"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "excludeCompilations": {
+          "type": "boolean"
+        },
+        "excludeLive": {
+          "type": "boolean"
+        },
+        "gaplessAlbums": {
+          "type": "boolean"
+        },
+        "smartCrossfade": {
+          "type": "boolean"
+        }
+      }
+    },
+    "downloadedForOffline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "type",
+          "trackCount",
+          "size",
+          "downloadedAt",
+          "quality"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "downloadedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "trackCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "equalizerPresets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "isActive",
+          "bands"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "bands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "frequency",
+                "gain"
+              ],
+              "properties": {
+                "frequency": {
+                  "type": "string"
+                },
+                "gain": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "karaoke": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "difficulty",
+          "highScore",
+          "timesPlayed",
+          "key",
+          "bpm"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "bpm": {
+            "type": "integer"
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "highScore": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          },
+          "timesPlayed": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "listenLater": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "type",
+          "addedAt",
+          "trackCount"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "addedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "trackCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "listeningHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "song",
+          "artist",
+          "timeListened",
+          "duration",
+          "playCount"
+        ],
+        "properties": {
+          "artist": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "playCount": {
+            "type": "integer"
+          },
+          "song": {
+            "type": "string"
+          },
+          "timeListened": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "moods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mood",
+          "color",
+          "playlist",
+          "trackCount"
+        ],
+        "properties": {
+          "color": {
+            "type": "string"
+          },
+          "mood": {
+            "type": "string"
+          },
+          "playlist": {
+            "type": "string"
+          },
+          "trackCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "musicVideos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "views",
+          "duration",
+          "resolution",
+          "uploadDate",
+          "liked"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "integer"
+          },
+          "liked": {
+            "type": "boolean"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "uploadDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "views": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "nowPlaying": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "artist",
+        "album",
+        "albumArt",
+        "duration",
+        "durationSeconds",
+        "elapsed",
+        "elapsedSeconds",
+        "progressPct",
+        "isPlaying",
+        "shuffle",
+        "repeat",
+        "liked"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "album": {
+          "type": "string"
+        },
+        "albumArt": {
+          "type": "string"
+        },
+        "artist": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "elapsed": {
+          "type": "string"
+        },
+        "elapsedSeconds": {
+          "type": "integer"
+        },
+        "isPlaying": {
+          "type": "boolean"
+        },
+        "liked": {
+          "type": "boolean"
+        },
+        "progressPct": {
+          "type": "integer"
+        },
+        "repeat": {
+          "type": "string"
+        },
+        "shuffle": {
+          "type": "boolean"
+        }
+      }
+    },
+    "photoGallery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "albumName",
+        "photoCount",
+        "photos"
+      ],
+      "properties": {
+        "albumName": {
+          "type": "string"
+        },
+        "photoCount": {
+          "type": "integer"
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "date",
+              "caption",
+              "location",
+              "likes"
+            ],
+            "properties": {
+              "caption": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "likes": {
+                "type": "integer"
+              },
+              "location": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "photoMemories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "location",
+          "date",
+          "photoUrl",
+          "photoCount",
+          "people",
+          "description"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "photoCount": {
+            "type": "integer"
+          },
+          "photoUrl": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "photoMemory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "location",
+        "date",
+        "photoUrl",
+        "photoCount",
+        "people"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "photoCount": {
+          "type": "integer"
+        },
+        "photoUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "playbackHistory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalTracksPlayed",
+        "totalHoursListened",
+        "uniqueArtists",
+        "uniqueAlbums",
+        "streakDays",
+        "topHour",
+        "topDay",
+        "avgTracksPerDay",
+        "avgSessionLength",
+        "longestSession",
+        "skipRate",
+        "repeatRate",
+        "discoveryRate",
+        "shuffleRate",
+        "offlineRate"
+      ],
+      "properties": {
+        "avgSessionLength": {
+          "type": "integer"
+        },
+        "avgTracksPerDay": {
+          "type": "number"
+        },
+        "discoveryRate": {
+          "type": "number"
+        },
+        "longestSession": {
+          "type": "integer"
+        },
+        "offlineRate": {
+          "type": "number"
+        },
+        "repeatRate": {
+          "type": "number"
+        },
+        "shuffleRate": {
+          "type": "number"
+        },
+        "skipRate": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "topDay": {
+          "type": "string"
+        },
+        "topHour": {
+          "type": "integer"
+        },
+        "totalHoursListened": {
+          "type": "number"
+        },
+        "totalTracksPlayed": {
+          "type": "integer"
+        },
+        "uniqueAlbums": {
+          "type": "integer"
+        },
+        "uniqueArtists": {
+          "type": "integer"
+        }
+      }
+    },
+    "playlistTracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "album",
+          "duration",
+          "playCount",
+          "liked"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "album": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "liked": {
+            "type": "boolean"
+          },
+          "playCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "playlists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "description",
+          "coverArt",
+          "trackCount",
+          "totalDuration",
+          "createdBy",
+          "isPublic",
+          "followers",
+          "lastUpdated"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "coverArt": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "followers": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date"
+          },
+          "name": {
+            "type": "string"
+          },
+          "totalDuration": {
+            "type": "string"
+          },
+          "trackCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "podcast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "showName",
+        "episodeTitle",
+        "host",
+        "duration",
+        "durationSeconds",
+        "elapsed",
+        "elapsedSeconds",
+        "progressPct",
+        "isPlaying",
+        "speed",
+        "episodeArt",
+        "publishedDate"
+      ],
+      "properties": {
+        "duration": {
+          "type": "string"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "elapsed": {
+          "type": "string"
+        },
+        "elapsedSeconds": {
+          "type": "integer"
+        },
+        "episodeArt": {
+          "type": "string"
+        },
+        "episodeTitle": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "isPlaying": {
+          "type": "boolean"
+        },
+        "progressPct": {
+          "type": "integer"
+        },
+        "publishedDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "showName": {
+          "type": "string"
+        },
+        "speed": {
+          "type": "number"
+        }
+      }
+    },
+    "podcastEpisodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "showName",
+          "episodeTitle",
+          "host",
+          "duration",
+          "date",
+          "episodeArt",
+          "listenedPct"
+        ],
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "episodeArt": {
+            "type": "string"
+          },
+          "episodeTitle": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "listenedPct": {
+            "type": "integer"
+          },
+          "showName": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "podcastSubscriptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "showName",
+          "host",
+          "category",
+          "episodeCount",
+          "subscribedSince",
+          "rating",
+          "avgDuration",
+          "frequency"
+        ],
+        "properties": {
+          "avgDuration": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "episodeCount": {
+            "type": "integer"
+          },
+          "frequency": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "showName": {
+            "type": "string"
+          },
+          "subscribedSince": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "album",
+          "duration",
+          "addedAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "addedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "album": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "radioStations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "genre",
+          "frequency",
+          "isPlaying",
+          "lastPlayed",
+          "isFavorite",
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "string"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "isFavorite": {
+            "type": "boolean"
+          },
+          "isPlaying": {
+            "type": "boolean"
+          },
+          "lastPlayed": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recentAlbums": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "year",
+          "genre",
+          "trackCount",
+          "duration",
+          "rating",
+          "playCount",
+          "lastPlayed",
+          "coverArt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "coverArt": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "lastPlayed": {
+            "type": "string",
+            "format": "date"
+          },
+          "playCount": {
+            "type": "integer"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "trackCount": {
+            "type": "integer"
+          },
+          "year": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "recentlyPlayed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "album",
+          "albumArt",
+          "playedAt",
+          "duration"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "album": {
+            "type": "string"
+          },
+          "albumArt": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "playedAt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "song",
+          "artist",
+          "reason"
+        ],
+        "properties": {
+          "artist": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "song": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recommendedPlaylist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description",
+        "coverArt",
+        "trackCount",
+        "totalDuration",
+        "createdBy",
+        "tracks"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "coverArt": {
+          "type": "string"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "totalDuration": {
+          "type": "string"
+        },
+        "trackCount": {
+          "type": "integer"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "artist",
+              "duration"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "artist": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "scrobbleHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "album",
+          "scrobbledAt",
+          "source",
+          "duration"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "album": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "integer"
+          },
+          "scrobbledAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sleepSounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "duration",
+          "lastUsed",
+          "useCount",
+          "rating"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "lastUsed": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "integer"
+          },
+          "useCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "socialListening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "friendsActivity",
+        "sharedPlaylists"
+      ],
+      "properties": {
+        "friendsActivity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "nowPlaying",
+              "artist",
+              "timestamp"
+            ],
+            "properties": {
+              "artist": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "nowPlaying": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "sharedPlaylists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "sharedWith",
+              "trackCount",
+              "lastUpdated"
+            ],
+            "properties": {
+              "lastUpdated": {
+                "type": "string",
+                "format": "date"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sharedWith": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "trackCount": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "socialProfiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "platform",
+          "username",
+          "connected",
+          "friends"
+        ],
+        "properties": {
+          "connected": {
+            "type": "boolean"
+          },
+          "friends": {
+            "type": "integer"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "richPresence": {
+            "type": "boolean"
+          },
+          "scrobbleEnabled": {
+            "type": "boolean"
+          },
+          "shareEnabled": {
+            "type": "boolean"
+          },
+          "storySharing": {
+            "type": "boolean"
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "soundEffects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "duration",
+          "downloads",
+          "rating"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "downloads": {
+            "type": "integer"
+          },
+          "duration": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "storageUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalUsed",
+        "totalAvailable",
+        "breakdown",
+        "autoDownloadSettings"
+      ],
+      "properties": {
+        "autoDownloadSettings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "wifiOnly",
+            "maxStorage",
+            "quality",
+            "autoDeleteAfterDays",
+            "autoDeleteListened"
+          ],
+          "properties": {
+            "autoDeleteAfterDays": {
+              "type": "integer"
+            },
+            "autoDeleteListened": {
+              "type": "boolean"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "maxStorage": {
+              "type": "string"
+            },
+            "quality": {
+              "type": "string"
+            },
+            "wifiOnly": {
+              "type": "boolean"
+            }
+          }
+        },
+        "breakdown": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "category",
+              "size",
+              "itemCount"
+            ],
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "itemCount": {
+                "type": "integer"
+              },
+              "size": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "totalAvailable": {
+          "type": "string"
+        },
+        "totalUsed": {
+          "type": "string"
+        }
+      }
+    },
+    "topGenres": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "genre",
+          "percentage",
+          "trackCount"
+        ],
+        "properties": {
+          "genre": {
+            "type": "string"
+          },
+          "percentage": {
+            "type": "number"
+          },
+          "trackCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "userStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalSongsHeard",
+        "totalMinutesListened",
+        "totalPlaylistsCreated",
+        "totalSongsLiked",
+        "favoriteArtist",
+        "favoriteGenre",
+        "listeningSinceDate"
+      ],
+      "properties": {
+        "favoriteArtist": {
+          "type": "string"
+        },
+        "favoriteGenre": {
+          "type": "string"
+        },
+        "listeningSinceDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "totalMinutesListened": {
+          "type": "integer"
+        },
+        "totalPlaylistsCreated": {
+          "type": "integer"
+        },
+        "totalSongsHeard": {
+          "type": "integer"
+        },
+        "totalSongsLiked": {
+          "type": "integer"
+        }
+      }
+    },
+    "videoHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "channel",
+          "platform",
+          "duration",
+          "watchedAt",
+          "watchedPct",
+          "category",
+          "liked"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "liked": {
+            "type": "boolean"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "watchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "watchedPct": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "vinylCollection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "artist",
+          "year",
+          "condition",
+          "value",
+          "color",
+          "rpm",
+          "plays"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "plays": {
+            "type": "integer"
+          },
+          "rpm": {
+            "type": "integer"
+          },
+          "value": {
+            "type": "integer"
+          },
+          "year": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "weeklyListeningStats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "minutesListened",
+          "songsPlayed",
+          "topGenre",
+          "topArtist",
+          "newDiscoveries"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "minutesListened": {
+            "type": "integer"
+          },
+          "newDiscoveries": {
+            "type": "integer"
+          },
+          "songsPlayed": {
+            "type": "integer"
+          },
+          "topArtist": {
+            "type": "string"
+          },
+          "topGenre": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "yearInReview2025": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalMinutesListened",
+        "totalSongsPlayed",
+        "totalArtistsDiscovered",
+        "topArtists",
+        "topSongs",
+        "topGenres",
+        "listeningByMonth",
+        "listeningByDayOfWeek",
+        "listeningByTimeOfDay"
+      ],
+      "properties": {
+        "listeningByDayOfWeek": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "day",
+              "avgMinutes"
+            ],
+            "properties": {
+              "avgMinutes": {
+                "type": "integer"
+              },
+              "day": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "listeningByMonth": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "month",
+              "minutes"
+            ],
+            "properties": {
+              "minutes": {
+                "type": "integer"
+              },
+              "month": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "listeningByTimeOfDay": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "period",
+              "avgMinutes"
+            ],
+            "properties": {
+              "avgMinutes": {
+                "type": "integer"
+              },
+              "period": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "topArtists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "minutesListened",
+              "songsPlayed"
+            ],
+            "properties": {
+              "minutesListened": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "songsPlayed": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "topGenres": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "genre",
+              "percentage"
+            ],
+            "properties": {
+              "genre": {
+                "type": "string"
+              },
+              "percentage": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "topSongs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "artist",
+              "playCount"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "artist": {
+                "type": "string"
+              },
+              "playCount": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "totalArtistsDiscovered": {
+          "type": "integer"
+        },
+        "totalMinutesListened": {
+          "type": "integer"
+        },
+        "totalSongsPlayed": {
+          "type": "integer"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

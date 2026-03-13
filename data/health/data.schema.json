@@ -1,0 +1,1172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Health Data",
+  "description": "JSON Schema for health data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "heartRate",
+    "ecg",
+    "bloodOxygen",
+    "sleep",
+    "bodyTemperature",
+    "bloodPressure",
+    "healthSummary",
+    "respiratoryRate",
+    "hydration",
+    "activity",
+    "medications",
+    "labResults",
+    "mentalHealth"
+  ],
+  "properties": {
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stepsToday",
+        "stepsGoal",
+        "caloriesBurned",
+        "caloriesGoal",
+        "activeMinutes",
+        "activeMinutesGoal",
+        "distanceMiles",
+        "floorsClimbed",
+        "exerciseLog",
+        "weeklySteps",
+        "weeklyCalories"
+      ],
+      "properties": {
+        "activeMinutes": {
+          "type": "integer"
+        },
+        "activeMinutesGoal": {
+          "type": "integer"
+        },
+        "caloriesBurned": {
+          "type": "integer"
+        },
+        "caloriesGoal": {
+          "type": "integer"
+        },
+        "distanceMiles": {
+          "type": "number"
+        },
+        "exerciseLog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "type",
+              "duration",
+              "calories",
+              "avgHeartRate",
+              "maxHeartRate",
+              "distance",
+              "unit"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "avgHeartRate": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "calories": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "distance": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "maxHeartRate": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "floorsClimbed": {
+          "type": "integer"
+        },
+        "stepsGoal": {
+          "type": "integer"
+        },
+        "stepsToday": {
+          "type": "integer"
+        },
+        "weeklyCalories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "burned"
+            ],
+            "properties": {
+              "burned": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        },
+        "weeklySteps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "steps"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "steps": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "bloodOxygen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "unit",
+        "status",
+        "min",
+        "max",
+        "avgToday",
+        "lastMeasured",
+        "history",
+        "overnightReadings"
+      ],
+      "properties": {
+        "avgToday": {
+          "type": "integer"
+        },
+        "current": {
+          "type": "integer"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "value"
+            ],
+            "properties": {
+              "time": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "lastMeasured": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "min": {
+          "type": "integer"
+        },
+        "overnightReadings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "value"
+            ],
+            "properties": {
+              "time": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "bloodPressure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "systolic",
+        "diastolic",
+        "pulse",
+        "category",
+        "lastMeasured",
+        "history"
+      ],
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "diastolic": {
+          "type": "integer"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "systolic",
+              "diastolic",
+              "pulse",
+              "time"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "diastolic": {
+                "type": "integer"
+              },
+              "pulse": {
+                "type": "integer"
+              },
+              "systolic": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "lastMeasured": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "pulse": {
+          "type": "integer"
+        },
+        "systolic": {
+          "type": "integer"
+        }
+      }
+    },
+    "bodyTemperature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "unit",
+        "status",
+        "baseline",
+        "deviation",
+        "lastMeasured",
+        "history"
+      ],
+      "properties": {
+        "baseline": {
+          "type": "number"
+        },
+        "current": {
+          "type": "number"
+        },
+        "deviation": {
+          "type": "number"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "value"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "lastMeasured": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "ecg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rhythm",
+        "heartRate",
+        "status",
+        "recordedAt",
+        "duration",
+        "waveform",
+        "intervals"
+      ],
+      "properties": {
+        "duration": {
+          "type": "integer"
+        },
+        "heartRate": {
+          "type": "integer"
+        },
+        "intervals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pr",
+            "qrs",
+            "qt"
+          ],
+          "properties": {
+            "pr": {
+              "type": "integer"
+            },
+            "qrs": {
+              "type": "integer"
+            },
+            "qt": {
+              "type": "integer"
+            }
+          }
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rhythm": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "waveform": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "healthSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "metrics"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "value",
+              "status",
+              "icon"
+            ],
+            "properties": {
+              "icon": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "heartRate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "restingAvg",
+        "min",
+        "max",
+        "zone",
+        "unit",
+        "trend",
+        "lastMeasured",
+        "history"
+      ],
+      "properties": {
+        "current": {
+          "type": "integer"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "value"
+            ],
+            "properties": {
+              "time": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "lastMeasured": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "min": {
+          "type": "integer"
+        },
+        "restingAvg": {
+          "type": "integer"
+        },
+        "trend": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "zone": {
+          "type": "string"
+        }
+      }
+    },
+    "hydration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "todayIntake",
+        "goal",
+        "unit",
+        "unitMl",
+        "todayMl",
+        "goalMl",
+        "log",
+        "weekHistory"
+      ],
+      "properties": {
+        "goal": {
+          "type": "integer"
+        },
+        "goalMl": {
+          "type": "integer"
+        },
+        "log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "amount",
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "todayIntake": {
+          "type": "integer"
+        },
+        "todayMl": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "unitMl": {
+          "type": "integer"
+        },
+        "weekHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "glasses",
+              "ml"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "glasses": {
+                "type": "integer"
+              },
+              "ml": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "labResults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "value",
+          "unit",
+          "referenceRange",
+          "status",
+          "date",
+          "category",
+          "trend",
+          "history"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "value"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "referenceRange": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "medications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "dosage",
+          "frequency",
+          "schedule",
+          "prescribedBy",
+          "purpose",
+          "startDate",
+          "refillDate",
+          "refillsRemaining",
+          "pharmacy",
+          "sideEffects",
+          "interactions",
+          "adherenceLog"
+        ],
+        "properties": {
+          "adherenceLog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "eveningTaken": {
+                  "type": "boolean"
+                },
+                "morningTaken": {
+                  "type": "boolean"
+                },
+                "taken": {
+                  "type": "boolean"
+                },
+                "time": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "dosage": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "string"
+          },
+          "interactions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "pharmacy": {
+            "type": "string"
+          },
+          "prescribedBy": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "refillDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "refillsRemaining": {
+            "type": "integer"
+          },
+          "schedule": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "taken"
+              ],
+              "properties": {
+                "taken": {
+                  "type": "boolean"
+                },
+                "time": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "sideEffects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "mentalHealth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentMood",
+        "currentStressLevel",
+        "stressScale",
+        "moodHistory",
+        "stressHistory",
+        "anxietyHistory",
+        "mindfulnessMinutes"
+      ],
+      "properties": {
+        "anxietyHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "level",
+              "triggers"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "level": {
+                "type": "integer"
+              },
+              "triggers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "currentMood": {
+          "type": "string"
+        },
+        "currentStressLevel": {
+          "type": "integer"
+        },
+        "mindfulnessMinutes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "minutes"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "minutes": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "moodHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "mood",
+              "score"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "mood": {
+                "type": "string"
+              },
+              "score": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "stressHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "level"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "level": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "stressScale": {
+          "type": "string"
+        }
+      }
+    },
+    "respiratoryRate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "unit",
+        "status",
+        "range",
+        "lastMeasured",
+        "history"
+      ],
+      "properties": {
+        "current": {
+          "type": "integer"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "value"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "lastMeasured": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "range": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "sleep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lastNight",
+        "stages",
+        "timeline",
+        "weekAvg",
+        "weekHistory"
+      ],
+      "properties": {
+        "lastNight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "duration",
+            "durationMinutes",
+            "score",
+            "scoreLabel",
+            "bedtime",
+            "wakeTime",
+            "timeToFallAsleep",
+            "timesAwoken"
+          ],
+          "properties": {
+            "bedtime": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "string"
+            },
+            "durationMinutes": {
+              "type": "integer"
+            },
+            "score": {
+              "type": "integer"
+            },
+            "scoreLabel": {
+              "type": "string"
+            },
+            "timeToFallAsleep": {
+              "type": "integer"
+            },
+            "timesAwoken": {
+              "type": "integer"
+            },
+            "wakeTime": {
+              "type": "string"
+            }
+          }
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "duration",
+              "pct",
+              "color"
+            ],
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "pct": {
+                "type": "integer"
+              },
+              "stage": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "stage"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "weekAvg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "duration",
+            "score"
+          ],
+          "properties": {
+            "duration": {
+              "type": "string"
+            },
+            "score": {
+              "type": "integer"
+            }
+          }
+        },
+        "weekHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "duration",
+              "durationMinutes",
+              "bedtime",
+              "wakeTime",
+              "quality",
+              "score",
+              "stages"
+            ],
+            "properties": {
+              "bedtime": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "duration": {
+                "type": "string"
+              },
+              "durationMinutes": {
+                "type": "integer"
+              },
+              "quality": {
+                "type": "string"
+              },
+              "score": {
+                "type": "integer"
+              },
+              "stages": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "awake",
+                  "rem",
+                  "light",
+                  "deep"
+                ],
+                "properties": {
+                  "awake": {
+                    "type": "integer"
+                  },
+                  "deep": {
+                    "type": "integer"
+                  },
+                  "light": {
+                    "type": "integer"
+                  },
+                  "rem": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "wakeTime": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

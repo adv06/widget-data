@@ -1,0 +1,914 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Travel Data",
+  "description": "JSON Schema for travel data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tripItinerary",
+    "hotelCheckin",
+    "boardingPass",
+    "flightHistory",
+    "luggageTracking",
+    "packingList",
+    "travelDocuments",
+    "visaRequirements",
+    "localPhrases",
+    "destinationWeather",
+    "restaurantRecommendations",
+    "attractionDetails",
+    "transportationOptions",
+    "currencyInfo"
+  ],
+  "properties": {
+    "attractionDetails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "category",
+          "district",
+          "entryFee",
+          "openingHours",
+          "bestTime",
+          "highlights",
+          "nearbyStations",
+          "website"
+        ],
+        "properties": {
+          "bestTime": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "entryFee": {
+            "type": "string"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "nearbyStations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openingHours": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "boardingPass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "airline",
+        "flightNumber",
+        "departure",
+        "arrival",
+        "passenger",
+        "seat",
+        "class",
+        "boardingGroup",
+        "boardingTime",
+        "duration",
+        "status",
+        "barcode"
+      ],
+      "properties": {
+        "airline": {
+          "type": "string"
+        },
+        "arrival": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "airport",
+            "city",
+            "terminal",
+            "date",
+            "time"
+          ],
+          "properties": {
+            "airport": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "terminal": {
+              "type": "string"
+            },
+            "time": {
+              "type": "string"
+            }
+          }
+        },
+        "barcode": {
+          "type": "string"
+        },
+        "boardingGroup": {
+          "type": "integer"
+        },
+        "boardingTime": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "departure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "airport",
+            "city",
+            "terminal",
+            "gate",
+            "date",
+            "time"
+          ],
+          "properties": {
+            "airport": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "gate": {
+              "type": "string"
+            },
+            "terminal": {
+              "type": "string"
+            },
+            "time": {
+              "type": "string"
+            }
+          }
+        },
+        "duration": {
+          "type": "string"
+        },
+        "flightNumber": {
+          "type": "string"
+        },
+        "passenger": {
+          "type": "string"
+        },
+        "seat": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "currencyInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "rate",
+        "lastUpdated",
+        "quickConvert"
+      ],
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "quickConvert": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "usd",
+              "jpy"
+            ],
+            "properties": {
+              "jpy": {
+                "type": "integer"
+              },
+              "usd": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "rate": {
+          "type": "number"
+        },
+        "to": {
+          "type": "string"
+        }
+      }
+    },
+    "destinationWeather": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "city",
+        "country",
+        "forecast",
+        "unit",
+        "cherryBlossomStatus"
+      ],
+      "properties": {
+        "cherryBlossomStatus": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "forecast": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "high",
+              "low",
+              "condition",
+              "icon",
+              "precipitation"
+            ],
+            "properties": {
+              "condition": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "high": {
+                "type": "integer"
+              },
+              "icon": {
+                "type": "string"
+              },
+              "low": {
+                "type": "integer"
+              },
+              "precipitation": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "flightHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "airline",
+          "flightNumber",
+          "departure",
+          "arrival",
+          "duration",
+          "purpose"
+        ],
+        "properties": {
+          "airline": {
+            "type": "string"
+          },
+          "arrival": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "airport",
+              "city",
+              "time"
+            ],
+            "properties": {
+              "airport": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "departure": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "airport",
+              "city",
+              "time"
+            ],
+            "properties": {
+              "airport": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          },
+          "duration": {
+            "type": "string"
+          },
+          "flightNumber": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "hotelCheckin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hotel",
+        "address",
+        "checkinDate",
+        "checkoutDate",
+        "checkinTime",
+        "checkoutTime",
+        "confirmationNumber",
+        "roomType",
+        "floor",
+        "nights",
+        "totalCost",
+        "currency",
+        "amenities",
+        "status"
+      ],
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "amenities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checkinDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "checkinTime": {
+          "type": "string"
+        },
+        "checkoutDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "checkoutTime": {
+          "type": "string"
+        },
+        "confirmationNumber": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "floor": {
+          "type": "integer"
+        },
+        "hotel": {
+          "type": "string"
+        },
+        "nights": {
+          "type": "integer"
+        },
+        "roomType": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "totalCost": {
+          "type": "number"
+        }
+      }
+    },
+    "localPhrases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "english",
+          "japanese",
+          "romanized",
+          "category"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "english": {
+            "type": "string"
+          },
+          "japanese": {
+            "type": "string"
+          },
+          "romanized": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "luggageTracking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tag",
+          "description",
+          "status",
+          "lastScan",
+          "lastScanTime",
+          "weight",
+          "weightUnit"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "lastScan": {
+            "type": "string"
+          },
+          "lastScanTime": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "weightUnit": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "packingList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item",
+          "category",
+          "packed",
+          "priority"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          },
+          "packed": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "restaurantRecommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "cuisine",
+          "rating",
+          "reviewCount",
+          "address",
+          "priceRange",
+          "cuisine_type",
+          "bookingRequired",
+          "specialNote"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "bookingRequired": {
+            "type": "boolean"
+          },
+          "cuisine": {
+            "type": "string"
+          },
+          "cuisine_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "priceRange": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "reviewCount": {
+            "type": "integer"
+          },
+          "specialNote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transportationOptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "cost",
+          "duration",
+          "convenience",
+          "coverage",
+          "notes"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "convenience": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "travelDocuments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passport",
+        "visa",
+        "travelInsurance",
+        "internationalDrivingPermit"
+      ],
+      "properties": {
+        "internationalDrivingPermit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "issued",
+            "expires",
+            "hasPermit",
+            "purpose"
+          ],
+          "properties": {
+            "expires": {
+              "type": "string",
+              "format": "date"
+            },
+            "hasPermit": {
+              "type": "boolean"
+            },
+            "issued": {
+              "type": "string",
+              "format": "date"
+            },
+            "purpose": {
+              "type": "string"
+            }
+          }
+        },
+        "passport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "number",
+            "country",
+            "issued",
+            "expires",
+            "status"
+          ],
+          "properties": {
+            "country": {
+              "type": "string"
+            },
+            "expires": {
+              "type": "string",
+              "format": "date"
+            },
+            "issued": {
+              "type": "string",
+              "format": "date"
+            },
+            "number": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            }
+          }
+        },
+        "travelInsurance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "policyNumber",
+            "coverage",
+            "startDate",
+            "endDate",
+            "dailyCost",
+            "totalCost",
+            "status"
+          ],
+          "properties": {
+            "coverage": {
+              "type": "string"
+            },
+            "dailyCost": {
+              "type": "number"
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date"
+            },
+            "policyNumber": {
+              "type": "string"
+            },
+            "provider": {
+              "type": "string"
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date"
+            },
+            "status": {
+              "type": "string"
+            },
+            "totalCost": {
+              "type": "integer"
+            }
+          }
+        },
+        "visa": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "country",
+            "type",
+            "validFor",
+            "requiresApplication",
+            "notes"
+          ],
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "requiresApplication": {
+              "type": "boolean"
+            },
+            "validFor": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "tripItinerary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tripName",
+        "destination",
+        "startDate",
+        "endDate",
+        "daysUntil",
+        "totalDays",
+        "travelers",
+        "days"
+      ],
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "dayNumber",
+              "title",
+              "activities"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "activities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "date": {
+                "type": "string"
+              },
+              "dayNumber": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "daysUntil": {
+          "type": "integer"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "totalDays": {
+          "type": "integer"
+        },
+        "travelers": {
+          "type": "integer"
+        },
+        "tripName": {
+          "type": "string"
+        }
+      }
+    },
+    "visaRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "citiesVisited",
+        "entryType",
+        "requirements",
+        "workPermitted",
+        "stayDuration",
+        "extensionAllowed",
+        "restrictions"
+      ],
+      "properties": {
+        "citiesVisited": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "country": {
+          "type": "string"
+        },
+        "entryType": {
+          "type": "string"
+        },
+        "extensionAllowed": {
+          "type": "boolean"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement",
+              "status",
+              "details"
+            ],
+            "properties": {
+              "details": {
+                "type": "string"
+              },
+              "requirement": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "restrictions": {
+          "type": "string"
+        },
+        "stayDuration": {
+          "type": "string"
+        },
+        "workPermitted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

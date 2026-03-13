@@ -1,0 +1,993 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Weather Data",
+  "description": "JSON Schema for weather data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "location",
+    "current",
+    "wind",
+    "hourlyForecast",
+    "dailyForecast",
+    "airQuality",
+    "uvIndex",
+    "severeWeatherAlert",
+    "sun",
+    "astronomyData",
+    "historicalWeather",
+    "pollenForecast",
+    "precipitationForecast",
+    "tideData"
+  ],
+  "properties": {
+    "airQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "aqi",
+        "level",
+        "primaryPollutant",
+        "recommendation",
+        "pollutants",
+        "history"
+      ],
+      "properties": {
+        "aqi": {
+          "type": "integer"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "hour",
+              "aqi",
+              "pm25",
+              "pm10",
+              "o3",
+              "no2",
+              "co",
+              "so2"
+            ],
+            "properties": {
+              "aqi": {
+                "type": "integer"
+              },
+              "co": {
+                "type": "number"
+              },
+              "hour": {
+                "type": "integer"
+              },
+              "no2": {
+                "type": "number"
+              },
+              "o3": {
+                "type": "number"
+              },
+              "pm10": {
+                "type": "number"
+              },
+              "pm25": {
+                "type": "number"
+              },
+              "so2": {
+                "type": "number"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "level": {
+          "type": "string"
+        },
+        "pollutants": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pm25",
+            "pm10",
+            "o3",
+            "no2",
+            "co",
+            "so2"
+          ],
+          "properties": {
+            "co": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "unit",
+                "level"
+              ],
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            },
+            "no2": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "unit",
+                "level"
+              ],
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            },
+            "o3": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "unit",
+                "level"
+              ],
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            },
+            "pm10": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "unit",
+                "level"
+              ],
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            },
+            "pm25": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "unit",
+                "level"
+              ],
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            },
+            "so2": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "unit",
+                "level"
+              ],
+              "properties": {
+                "level": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "primaryPollutant": {
+          "type": "string"
+        },
+        "recommendation": {
+          "type": "string"
+        }
+      }
+    },
+    "astronomyData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "moonPhase",
+        "moonIllumination",
+        "moonrise",
+        "moonset",
+        "nextNewMoon",
+        "nextFullMoon",
+        "planetsVisible",
+        "meteorShower"
+      ],
+      "properties": {
+        "meteorShower": {
+          "type": "null"
+        },
+        "moonIllumination": {
+          "type": "integer"
+        },
+        "moonPhase": {
+          "type": "string"
+        },
+        "moonrise": {
+          "type": "string"
+        },
+        "moonset": {
+          "type": "string"
+        },
+        "nextFullMoon": {
+          "type": "string",
+          "format": "date"
+        },
+        "nextNewMoon": {
+          "type": "string",
+          "format": "date"
+        },
+        "planetsVisible": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "visibility",
+              "direction",
+              "altitude",
+              "magnitude",
+              "bestViewingTime"
+            ],
+            "properties": {
+              "altitude": {
+                "type": "integer"
+              },
+              "bestViewingTime": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string"
+              },
+              "magnitude": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "visibility": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "current": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temperature",
+        "feelsLike",
+        "condition",
+        "icon",
+        "humidity",
+        "dewPoint",
+        "pressure",
+        "visibility",
+        "cloudCover",
+        "lastUpdated"
+      ],
+      "properties": {
+        "cloudCover": {
+          "type": "integer"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "dewPoint": {
+          "type": "integer"
+        },
+        "feelsLike": {
+          "type": "integer"
+        },
+        "humidity": {
+          "type": "integer"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "lastUpdated": {
+          "type": "string"
+        },
+        "pressure": {
+          "type": "number"
+        },
+        "temperature": {
+          "type": "integer"
+        },
+        "visibility": {
+          "type": "integer"
+        }
+      }
+    },
+    "dailyForecast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "day",
+          "date",
+          "high",
+          "low",
+          "condition",
+          "icon",
+          "precipProbability",
+          "precipAmount",
+          "sunrise",
+          "sunset",
+          "moonrise",
+          "moonset",
+          "humidity",
+          "windSpeed",
+          "windGust",
+          "uvIndexMax"
+        ],
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "day": {
+            "type": "string"
+          },
+          "high": {
+            "type": "integer"
+          },
+          "humidity": {
+            "type": "integer"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "low": {
+            "type": "integer"
+          },
+          "moonrise": {
+            "type": "string"
+          },
+          "moonset": {
+            "type": "string"
+          },
+          "precipAmount": {
+            "type": "number"
+          },
+          "precipProbability": {
+            "type": "integer"
+          },
+          "sunrise": {
+            "type": "string"
+          },
+          "sunset": {
+            "type": "string"
+          },
+          "uvIndexMax": {
+            "type": "integer"
+          },
+          "windGust": {
+            "type": "integer"
+          },
+          "windSpeed": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "historicalWeather": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "high",
+          "low",
+          "condition",
+          "precipitation",
+          "humidity"
+        ],
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "high": {
+            "type": "integer"
+          },
+          "humidity": {
+            "type": "integer"
+          },
+          "low": {
+            "type": "integer"
+          },
+          "precipitation": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "hourlyForecast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time",
+          "hour",
+          "date",
+          "temperature",
+          "feelsLike",
+          "condition",
+          "icon",
+          "precipProbability",
+          "windSpeed",
+          "windGust",
+          "humidity",
+          "dewPoint",
+          "uvIndex",
+          "cloudCover"
+        ],
+        "properties": {
+          "cloudCover": {
+            "type": "integer"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "dewPoint": {
+            "type": "integer"
+          },
+          "feelsLike": {
+            "type": "integer"
+          },
+          "hour": {
+            "type": "integer"
+          },
+          "humidity": {
+            "type": "integer"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "precipProbability": {
+            "type": "integer"
+          },
+          "temperature": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          },
+          "uvIndex": {
+            "type": "integer"
+          },
+          "windGust": {
+            "type": "integer"
+          },
+          "windSpeed": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "city",
+        "state",
+        "country",
+        "lat",
+        "lon",
+        "timezone"
+      ],
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "state": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        }
+      }
+    },
+    "pollenForecast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "day",
+          "tree",
+          "grass",
+          "weed",
+          "mold",
+          "overall"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "day": {
+            "type": "string"
+          },
+          "grass": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "index"
+            ],
+            "properties": {
+              "index": {
+                "type": "number"
+              },
+              "level": {
+                "type": "string"
+              }
+            }
+          },
+          "mold": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "index"
+            ],
+            "properties": {
+              "index": {
+                "type": "number"
+              },
+              "level": {
+                "type": "string"
+              }
+            }
+          },
+          "overall": {
+            "type": "string"
+          },
+          "tree": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "index"
+            ],
+            "properties": {
+              "index": {
+                "type": "number"
+              },
+              "level": {
+                "type": "string"
+              }
+            }
+          },
+          "weed": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "level",
+              "index"
+            ],
+            "properties": {
+              "index": {
+                "type": "number"
+              },
+              "level": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "precipitationForecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "minutely"
+      ],
+      "properties": {
+        "minutely": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "minute",
+              "time",
+              "precipIntensity",
+              "precipProbability",
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "minute": {
+                "type": "integer"
+              },
+              "precipIntensity": {
+                "type": "number"
+              },
+              "precipProbability": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "severeWeatherAlert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active",
+        "alerts"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "severity",
+              "urgency",
+              "certainty",
+              "headline",
+              "description",
+              "instruction",
+              "issuedAt",
+              "expiresAt",
+              "affectedAreas",
+              "source"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "affectedAreas": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "certainty": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string"
+              },
+              "headline": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "instruction": {
+                "type": "string"
+              },
+              "issuedAt": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "urgency": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sunrise",
+        "sunset",
+        "dayLength",
+        "solarNoon",
+        "goldenHourStart",
+        "goldenHourEnd"
+      ],
+      "properties": {
+        "dayLength": {
+          "type": "string"
+        },
+        "goldenHourEnd": {
+          "type": "string"
+        },
+        "goldenHourStart": {
+          "type": "string"
+        },
+        "solarNoon": {
+          "type": "string"
+        },
+        "sunrise": {
+          "type": "string"
+        },
+        "sunset": {
+          "type": "string"
+        }
+      }
+    },
+    "tideData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "station",
+        "stationId",
+        "days"
+      ],
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "tides"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "tides": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "time",
+                    "height",
+                    "unit"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "height": {
+                      "type": "number"
+                    },
+                    "time": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "station": {
+          "type": "string"
+        },
+        "stationId": {
+          "type": "string"
+        }
+      }
+    },
+    "uvIndex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "max",
+        "level",
+        "sunProtection",
+        "peakTime"
+      ],
+      "properties": {
+        "current": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "string"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "peakTime": {
+          "type": "string"
+        },
+        "sunProtection": {
+          "type": "string"
+        }
+      }
+    },
+    "wind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speed",
+        "gust",
+        "direction",
+        "directionLabel",
+        "unit",
+        "history"
+      ],
+      "properties": {
+        "direction": {
+          "type": "integer"
+        },
+        "directionLabel": {
+          "type": "string"
+        },
+        "gust": {
+          "type": "integer"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "hour",
+              "speed",
+              "gust",
+              "direction",
+              "directionLabel"
+            ],
+            "properties": {
+              "direction": {
+                "type": "integer"
+              },
+              "directionLabel": {
+                "type": "string"
+              },
+              "gust": {
+                "type": "integer"
+              },
+              "hour": {
+                "type": "integer"
+              },
+              "speed": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "speed": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

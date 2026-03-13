@@ -1,0 +1,1374 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "News Data",
+  "description": "JSON Schema for news data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "topHeadlines",
+    "personalizedFeed",
+    "marketNews",
+    "technologyNews",
+    "sportsNews",
+    "categories",
+    "trendingTopics",
+    "readingHistory",
+    "savedArticles",
+    "breakingNews",
+    "newsSources",
+    "breakingNewsAlerts",
+    "opinions",
+    "notificationPreferences",
+    "readingStats",
+    "bookmarks",
+    "newsletters",
+    "customFeeds",
+    "topArticlesByEngagement",
+    "reporters",
+    "factChecks",
+    "polls",
+    "liveBlogs",
+    "corrections"
+  ],
+  "properties": {
+    "bookmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "source",
+          "savedAt",
+          "category",
+          "tags",
+          "notes"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "savedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "breakingNews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "source",
+          "severity",
+          "publishedAt",
+          "summary",
+          "updates"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "updates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timestamp",
+                "content"
+              ],
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "timestamp": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "breakingNewsAlerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "source",
+          "time",
+          "priority",
+          "read",
+          "category",
+          "summary"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "articleCount"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "articleCount": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "articleId",
+          "originalText",
+          "correctedText",
+          "reason",
+          "correctedAt",
+          "severity"
+        ],
+        "properties": {
+          "articleId": {
+            "type": "string"
+          },
+          "correctedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "correctedText": {
+            "type": "string"
+          },
+          "originalText": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "customFeeds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "sources",
+          "keywords",
+          "articleCount",
+          "lastUpdated"
+        ],
+        "properties": {
+          "articleCount": {
+            "type": "integer"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastUpdated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "factChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "verdict",
+          "source",
+          "checkedAt",
+          "confidence",
+          "category"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "liveBlogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "status",
+          "startedAt",
+          "updateCount",
+          "followers",
+          "lastUpdate",
+          "reporter"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "followers": {
+            "type": "integer"
+          },
+          "lastUpdate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reporter": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string"
+          },
+          "updateCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "marketNews": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "summary",
+        "source",
+        "publishedAt",
+        "relatedTickers",
+        "sentiment"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "relatedTickers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sentiment": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "newsSources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "description",
+          "category",
+          "reliability",
+          "followers"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "followers": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reliability": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "newsletters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "frequency",
+          "category",
+          "subscribed",
+          "lastReceived",
+          "openRate",
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "string"
+          },
+          "lastReceived": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "openRate": {
+            "type": "number"
+          },
+          "subscribed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "notificationPreferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "breakingNews",
+        "dailyDigest",
+        "dailyDigestTime",
+        "weeklyRecap",
+        "weeklyRecapDay",
+        "categories",
+        "mutedSources",
+        "favoredSources"
+      ],
+      "properties": {
+        "breakingNews": {
+          "type": "boolean"
+        },
+        "categories": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Business",
+            "Technology",
+            "Science",
+            "Health",
+            "Sports",
+            "Entertainment",
+            "Environment",
+            "Politics",
+            "World"
+          ],
+          "properties": {
+            "Business": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "Entertainment": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "Environment": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "Health": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "Politics": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "Science": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "Sports": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "Technology": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            },
+            "World": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "priority"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "priority": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "dailyDigest": {
+          "type": "boolean"
+        },
+        "dailyDigestTime": {
+          "type": "string"
+        },
+        "favoredSources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mutedSources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weeklyRecap": {
+          "type": "boolean"
+        },
+        "weeklyRecapDay": {
+          "type": "string"
+        }
+      }
+    },
+    "opinions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "author",
+          "source",
+          "publishedAt",
+          "category",
+          "readTime",
+          "summary",
+          "likes",
+          "comments"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "comments": {
+            "type": "integer"
+          },
+          "likes": {
+            "type": "integer"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "readTime": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "personalizedFeed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "source",
+          "category",
+          "relevanceScore",
+          "publishedAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "relevanceScore": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "polls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "category",
+          "totalVotes",
+          "options",
+          "publishedAt",
+          "closesAt"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "closesAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "votes",
+                "percent"
+              ],
+              "properties": {
+                "percent": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "votes": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "question": {
+            "type": "string"
+          },
+          "totalVotes": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "readingHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "source",
+          "category",
+          "readAt",
+          "readTime"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "readTime": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "readingStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalArticlesRead",
+        "totalReadingTimeMinutes",
+        "avgArticlesPerDay",
+        "avgReadingTimePerDay",
+        "longestStreak",
+        "currentStreak",
+        "topCategories",
+        "monthlyHistory",
+        "weeklyHistory",
+        "dailyHistory",
+        "topSourcesByCategory"
+      ],
+      "properties": {
+        "avgArticlesPerDay": {
+          "type": "number"
+        },
+        "avgReadingTimePerDay": {
+          "type": "integer"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "dailyHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "articlesRead",
+              "minutesRead",
+              "topCategory"
+            ],
+            "properties": {
+              "articlesRead": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "minutesRead": {
+                "type": "integer"
+              },
+              "topCategory": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "longestStreak": {
+          "type": "integer"
+        },
+        "monthlyHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "month",
+              "articlesRead",
+              "minutesRead",
+              "topCategory"
+            ],
+            "properties": {
+              "articlesRead": {
+                "type": "integer"
+              },
+              "minutesRead": {
+                "type": "integer"
+              },
+              "month": {
+                "type": "string"
+              },
+              "topCategory": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "topCategories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "category",
+              "articlesRead",
+              "percentage"
+            ],
+            "properties": {
+              "articlesRead": {
+                "type": "integer"
+              },
+              "category": {
+                "type": "string"
+              },
+              "percentage": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "topSourcesByCategory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Technology",
+            "Science",
+            "Business",
+            "Health"
+          ],
+          "properties": {
+            "Business": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "articlesRead",
+                  "avgReadTime"
+                ],
+                "properties": {
+                  "articlesRead": {
+                    "type": "integer"
+                  },
+                  "avgReadTime": {
+                    "type": "number"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "Health": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "articlesRead",
+                  "avgReadTime"
+                ],
+                "properties": {
+                  "articlesRead": {
+                    "type": "integer"
+                  },
+                  "avgReadTime": {
+                    "type": "number"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "Science": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "articlesRead",
+                  "avgReadTime"
+                ],
+                "properties": {
+                  "articlesRead": {
+                    "type": "integer"
+                  },
+                  "avgReadTime": {
+                    "type": "number"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "Technology": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "articlesRead",
+                  "avgReadTime"
+                ],
+                "properties": {
+                  "articlesRead": {
+                    "type": "integer"
+                  },
+                  "avgReadTime": {
+                    "type": "number"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "totalArticlesRead": {
+          "type": "integer"
+        },
+        "totalReadingTimeMinutes": {
+          "type": "integer"
+        },
+        "weeklyHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "week",
+              "articlesRead",
+              "minutesRead",
+              "topCategory",
+              "topSource"
+            ],
+            "properties": {
+              "articlesRead": {
+                "type": "integer"
+              },
+              "minutesRead": {
+                "type": "integer"
+              },
+              "topCategory": {
+                "type": "string"
+              },
+              "topSource": {
+                "type": "string"
+              },
+              "week": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reporters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "beat",
+          "articles",
+          "followers",
+          "bio",
+          "email",
+          "verified"
+        ],
+        "properties": {
+          "articles": {
+            "type": "integer"
+          },
+          "beat": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "followers": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "savedArticles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "source",
+          "category",
+          "publishedAt",
+          "savedAt",
+          "reason"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "savedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sportsNews": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline",
+        "source",
+        "sport",
+        "publishedAt",
+        "summary",
+        "imageUrl"
+      ],
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string"
+        },
+        "sport": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "technologyNews": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topStory"
+      ],
+      "properties": {
+        "topStory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "source",
+            "author",
+            "publishedAt",
+            "summary",
+            "readTime"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "author": {
+              "type": "string"
+            },
+            "publishedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "readTime": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "topArticlesByEngagement": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "source",
+          "views",
+          "shares",
+          "comments",
+          "saves",
+          "readTime",
+          "publishedAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "comments": {
+            "type": "integer"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "readTime": {
+            "type": "string"
+          },
+          "saves": {
+            "type": "integer"
+          },
+          "shares": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          },
+          "views": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "topHeadlines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "source",
+          "category",
+          "publishedAt",
+          "imageUrl",
+          "summary"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "trendingTopics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic",
+          "description",
+          "trend",
+          "mentions",
+          "related"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "mentions": {
+            "type": "integer"
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "topic": {
+            "type": "string"
+          },
+          "trend": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

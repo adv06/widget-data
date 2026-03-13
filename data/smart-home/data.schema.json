@@ -1,0 +1,878 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Smart Home Data",
+  "description": "JSON Schema for smart-home data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenes",
+    "lights",
+    "thermostat",
+    "doorLocks",
+    "securityCameras",
+    "energy",
+    "airQuality",
+    "automations",
+    "waterUsage",
+    "devices"
+  ],
+  "properties": {
+    "airQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "indoor",
+        "outdoor",
+        "indoorHistory",
+        "roomReadings"
+      ],
+      "properties": {
+        "indoor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aqi",
+            "level",
+            "pm25",
+            "co2",
+            "voc"
+          ],
+          "properties": {
+            "aqi": {
+              "type": "integer"
+            },
+            "co2": {
+              "type": "integer"
+            },
+            "level": {
+              "type": "string"
+            },
+            "pm25": {
+              "type": "number"
+            },
+            "voc": {
+              "type": "number"
+            }
+          }
+        },
+        "indoorHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "aqi",
+              "pm25",
+              "co2",
+              "voc"
+            ],
+            "properties": {
+              "aqi": {
+                "type": "integer"
+              },
+              "co2": {
+                "type": "integer"
+              },
+              "hour": {
+                "type": "string"
+              },
+              "pm25": {
+                "type": "number"
+              },
+              "voc": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "outdoor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aqi",
+            "level",
+            "pm25"
+          ],
+          "properties": {
+            "aqi": {
+              "type": "integer"
+            },
+            "level": {
+              "type": "string"
+            },
+            "pm25": {
+              "type": "number"
+            }
+          }
+        },
+        "roomReadings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "room",
+              "aqi",
+              "pm25",
+              "co2",
+              "voc",
+              "temperature",
+              "humidity"
+            ],
+            "properties": {
+              "aqi": {
+                "type": "integer"
+              },
+              "co2": {
+                "type": "integer"
+              },
+              "humidity": {
+                "type": "integer"
+              },
+              "pm25": {
+                "type": "number"
+              },
+              "room": {
+                "type": "string"
+              },
+              "temperature": {
+                "type": "integer"
+              },
+              "voc": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "automations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "trigger",
+          "conditions",
+          "actions",
+          "lastTriggered",
+          "isEnabled"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "device",
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "device": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "value"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "isEnabled": {
+            "type": "boolean"
+          },
+          "lastTriggered": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "value"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "days": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "room",
+          "status",
+          "firmware",
+          "lastSeen",
+          "battery"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "battery": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "firmware": {
+            "type": "string"
+          },
+          "lastSeen": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "room": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "doorLocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "isLocked",
+          "battery",
+          "lastActivity",
+          "activityLog"
+        ],
+        "properties": {
+          "activityLog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "event",
+                "method",
+                "user"
+              ],
+              "properties": {
+                "event": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "user": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "battery": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "isLocked": {
+            "type": "boolean"
+          },
+          "lastActivity": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "energy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentUsage",
+        "unit",
+        "todayTotal",
+        "todayUnit",
+        "costToday",
+        "costUnit",
+        "solarGeneration",
+        "solarUnit",
+        "gridExport",
+        "hourlyUsage",
+        "dailyUsage",
+        "topConsumers",
+        "solarHistory"
+      ],
+      "properties": {
+        "costToday": {
+          "type": "number"
+        },
+        "costUnit": {
+          "type": "string"
+        },
+        "currentUsage": {
+          "type": "number"
+        },
+        "dailyUsage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "usage",
+              "cost",
+              "solar"
+            ],
+            "properties": {
+              "cost": {
+                "type": "number"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "solar": {
+                "type": "number"
+              },
+              "usage": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "gridExport": {
+          "type": "number"
+        },
+        "hourlyUsage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hour",
+              "usage"
+            ],
+            "properties": {
+              "hour": {
+                "type": "string"
+              },
+              "usage": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "solarGeneration": {
+          "type": "number"
+        },
+        "solarHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "generated",
+              "exported",
+              "consumed"
+            ],
+            "properties": {
+              "consumed": {
+                "type": "number"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "exported": {
+                "type": "number"
+              },
+              "generated": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "solarUnit": {
+          "type": "string"
+        },
+        "todayTotal": {
+          "type": "number"
+        },
+        "todayUnit": {
+          "type": "string"
+        },
+        "topConsumers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "device",
+              "usage",
+              "percentage"
+            ],
+            "properties": {
+              "device": {
+                "type": "string"
+              },
+              "percentage": {
+                "type": "integer"
+              },
+              "usage": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "lights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "room",
+          "isOn",
+          "brightness",
+          "color",
+          "type",
+          "schedule",
+          "colorHistory"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "brightness": {
+            "type": "integer"
+          },
+          "color": {
+            "type": "string"
+          },
+          "colorHistory": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isOn": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "room": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "brightness",
+                "color"
+              ],
+              "properties": {
+                "brightness": {
+                  "type": "integer"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "icon",
+          "isActive",
+          "devices",
+          "description",
+          "devicesList"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "devices": {
+            "type": "integer"
+          },
+          "devicesList": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "icon": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securityCameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "isOnline",
+          "isRecording",
+          "lastMotion",
+          "motionCount24h",
+          "eventLog"
+        ],
+        "properties": {
+          "eventLog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "type",
+                "thumbnail"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "thumbnail": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "isOnline": {
+            "type": "boolean"
+          },
+          "isRecording": {
+            "type": "boolean"
+          },
+          "lastMotion": {
+            "type": "string"
+          },
+          "motionCount24h": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "thermostat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentTemp",
+        "targetTemp",
+        "humidity",
+        "mode",
+        "fanMode",
+        "isRunning",
+        "schedule",
+        "outdoorTemp",
+        "unit",
+        "zones",
+        "temperatureHistory"
+      ],
+      "properties": {
+        "currentTemp": {
+          "type": "integer"
+        },
+        "fanMode": {
+          "type": "string"
+        },
+        "humidity": {
+          "type": "integer"
+        },
+        "isRunning": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "outdoorTemp": {
+          "type": "integer"
+        },
+        "schedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "temp"
+            ],
+            "properties": {
+              "temp": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "targetTemp": {
+          "type": "integer"
+        },
+        "temperatureHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "indoor",
+              "outdoor",
+              "target"
+            ],
+            "properties": {
+              "indoor": {
+                "type": "integer"
+              },
+              "outdoor": {
+                "type": "integer"
+              },
+              "target": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "currentTemp",
+              "targetTemp",
+              "mode",
+              "humidity",
+              "isActive"
+            ],
+            "properties": {
+              "currentTemp": {
+                "type": "integer"
+              },
+              "humidity": {
+                "type": "integer"
+              },
+              "isActive": {
+                "type": "boolean"
+              },
+              "mode": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "targetTemp": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "waterUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentFlowRate",
+        "currentFlowUnit",
+        "todayTotal",
+        "todayUnit",
+        "monthTotal",
+        "monthUnit",
+        "dailyUsage"
+      ],
+      "properties": {
+        "currentFlowRate": {
+          "type": "integer"
+        },
+        "currentFlowUnit": {
+          "type": "string"
+        },
+        "dailyUsage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "usage"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "usage": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "monthTotal": {
+          "type": "number"
+        },
+        "monthUnit": {
+          "type": "string"
+        },
+        "todayTotal": {
+          "type": "number"
+        },
+        "todayUnit": {
+          "type": "string"
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

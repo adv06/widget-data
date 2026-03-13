@@ -1,0 +1,2116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Transport Data",
+  "description": "JSON Schema for transport data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commute",
+    "transit",
+    "trainDepartures",
+    "flight",
+    "traffic",
+    "rideShare",
+    "parking",
+    "bikeShare",
+    "ferrySchedule",
+    "bus_routes",
+    "subway_routes",
+    "ride_history",
+    "fare_information",
+    "service_alerts",
+    "station_details"
+  ],
+  "properties": {
+    "bikeShare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "membershipStatus",
+        "nearbyStations"
+      ],
+      "properties": {
+        "membershipStatus": {
+          "type": "string"
+        },
+        "nearbyStations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stationId",
+              "name",
+              "address",
+              "availableBikes",
+              "availableEbikes",
+              "availableDocks",
+              "totalDocks",
+              "distance",
+              "lastUpdated"
+            ],
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "availableBikes": {
+                "type": "integer"
+              },
+              "availableDocks": {
+                "type": "integer"
+              },
+              "availableEbikes": {
+                "type": "integer"
+              },
+              "distance": {
+                "type": "string"
+              },
+              "lastUpdated": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "stationId": {
+                "type": "string"
+              },
+              "totalDocks": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "provider": {
+          "type": "string"
+        }
+      }
+    },
+    "bus_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "route_id",
+          "route_name",
+          "direction_A",
+          "direction_B",
+          "frequency_minutes",
+          "next_buses_a",
+          "next_buses_b",
+          "stops_count",
+          "wheelchair_accessible",
+          "real_time_info"
+        ],
+        "properties": {
+          "direction_A": {
+            "type": "string"
+          },
+          "direction_B": {
+            "type": "string"
+          },
+          "frequency_minutes": {
+            "type": "integer"
+          },
+          "next_buses_a": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "expected_arrival",
+                "vehicle_id",
+                "capacity",
+                "current_load"
+              ],
+              "properties": {
+                "capacity": {
+                  "type": "integer"
+                },
+                "current_load": {
+                  "type": "integer"
+                },
+                "expected_arrival": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "vehicle_id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "next_buses_b": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "expected_arrival",
+                "vehicle_id",
+                "capacity",
+                "current_load"
+              ],
+              "properties": {
+                "capacity": {
+                  "type": "integer"
+                },
+                "current_load": {
+                  "type": "integer"
+                },
+                "expected_arrival": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "vehicle_id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "real_time_info": {
+            "type": "boolean"
+          },
+          "route_id": {
+            "type": "string"
+          },
+          "route_name": {
+            "type": "string"
+          },
+          "stops_count": {
+            "type": "integer"
+          },
+          "wheelchair_accessible": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "commute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "destination",
+        "currentDuration",
+        "usualDuration",
+        "delayMinutes",
+        "distance",
+        "distanceUnit",
+        "via",
+        "trafficLevel",
+        "departBy",
+        "arriveBy",
+        "alternateRoutes",
+        "commuteHistory"
+      ],
+      "properties": {
+        "alternateRoutes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "via",
+              "duration",
+              "distance"
+            ],
+            "properties": {
+              "distance": {
+                "type": "number"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "via": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "arriveBy": {
+          "type": "string"
+        },
+        "commuteHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "duration",
+              "delay",
+              "route",
+              "departureTime",
+              "arrivalTime",
+              "trafficLevel"
+            ],
+            "properties": {
+              "arrivalTime": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "delay": {
+                "type": "integer"
+              },
+              "departureTime": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "route": {
+                "type": "string"
+              },
+              "trafficLevel": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "currentDuration": {
+          "type": "integer"
+        },
+        "delayMinutes": {
+          "type": "integer"
+        },
+        "departBy": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "distanceUnit": {
+          "type": "string"
+        },
+        "trafficLevel": {
+          "type": "string"
+        },
+        "usualDuration": {
+          "type": "integer"
+        },
+        "via": {
+          "type": "string"
+        }
+      }
+    },
+    "fare_information": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "payment_methods",
+        "base_fares",
+        "passes",
+        "discounts"
+      ],
+      "properties": {
+        "base_fares": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "local_bus",
+            "light_rail",
+            "historic_streetcar",
+            "bart_local",
+            "bart_express",
+            "caltrain_local",
+            "caltrain_express",
+            "ferry_short",
+            "ferry_long"
+          ],
+          "properties": {
+            "bart_express": {
+              "type": "number"
+            },
+            "bart_local": {
+              "type": "number"
+            },
+            "caltrain_express": {
+              "type": "number"
+            },
+            "caltrain_local": {
+              "type": "number"
+            },
+            "ferry_long": {
+              "type": "number"
+            },
+            "ferry_short": {
+              "type": "integer"
+            },
+            "historic_streetcar": {
+              "type": "number"
+            },
+            "light_rail": {
+              "type": "number"
+            },
+            "local_bus": {
+              "type": "number"
+            }
+          }
+        },
+        "currency": {
+          "type": "string"
+        },
+        "discounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "youth",
+            "senior",
+            "disabled",
+            "student"
+          ],
+          "properties": {
+            "disabled": {
+              "type": "string"
+            },
+            "senior": {
+              "type": "string"
+            },
+            "student": {
+              "type": "string"
+            },
+            "youth": {
+              "type": "string"
+            }
+          }
+        },
+        "passes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "duration",
+              "price",
+              "includes"
+            ],
+            "properties": {
+              "duration": {
+                "type": "string"
+              },
+              "includes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "name": {
+                "type": "string"
+              },
+              "price": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "payment_methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ferrySchedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terminal",
+        "departures"
+      ],
+      "properties": {
+        "departures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "route",
+              "operator",
+              "destination",
+              "scheduledDeparture",
+              "actualDeparture",
+              "status",
+              "duration",
+              "vessel",
+              "capacity",
+              "bikeRack",
+              "fare",
+              "gate"
+            ],
+            "properties": {
+              "actualDeparture": {
+                "type": "string"
+              },
+              "bikeRack": {
+                "type": "boolean"
+              },
+              "capacity": {
+                "type": "integer"
+              },
+              "destination": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "string"
+              },
+              "fare": {
+                "type": "string"
+              },
+              "gate": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              },
+              "scheduledDeparture": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "vessel": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "terminal": {
+          "type": "string"
+        }
+      }
+    },
+    "flight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itinerary",
+        "seatMap",
+        "amenities",
+        "flightHistory"
+      ],
+      "properties": {
+        "amenities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wifi",
+            "entertainment",
+            "food",
+            "power"
+          ],
+          "properties": {
+            "entertainment": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "seatbackScreen",
+                "screenSize",
+                "movies",
+                "tvShows",
+                "musicAlbums",
+                "games",
+                "liveTV"
+              ],
+              "properties": {
+                "games": {
+                  "type": "integer"
+                },
+                "liveTV": {
+                  "type": "boolean"
+                },
+                "movies": {
+                  "type": "integer"
+                },
+                "musicAlbums": {
+                  "type": "integer"
+                },
+                "screenSize": {
+                  "type": "string"
+                },
+                "seatbackScreen": {
+                  "type": "boolean"
+                },
+                "tvShows": {
+                  "type": "integer"
+                }
+              }
+            },
+            "food": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "complimentary",
+                "forPurchase"
+              ],
+              "properties": {
+                "complimentary": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "forPurchase": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "item",
+                      "price"
+                    ],
+                    "properties": {
+                      "item": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "power": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "outlets",
+                "usb"
+              ],
+              "properties": {
+                "outlets": {
+                  "type": "string"
+                },
+                "usb": {
+                  "type": "string"
+                }
+              }
+            },
+            "wifi": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "available",
+                "speed",
+                "pricing"
+              ],
+              "properties": {
+                "available": {
+                  "type": "boolean"
+                },
+                "pricing": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "plan",
+                      "price",
+                      "description"
+                    ],
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "plan": {
+                        "type": "string"
+                      },
+                      "price": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "speed": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "flightHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "flightNumber",
+              "date",
+              "from",
+              "to",
+              "scheduledDeparture",
+              "actualDeparture",
+              "scheduledArrival",
+              "actualArrival",
+              "delay",
+              "seat",
+              "class",
+              "status",
+              "milesEarned"
+            ],
+            "properties": {
+              "actualArrival": {
+                "type": "string"
+              },
+              "actualDeparture": {
+                "type": "string"
+              },
+              "class": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "delay": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "flightNumber": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "milesEarned": {
+                "type": "integer"
+              },
+              "scheduledArrival": {
+                "type": "string"
+              },
+              "scheduledDeparture": {
+                "type": "string"
+              },
+              "seat": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "itinerary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "confirmationCode",
+            "passengerName",
+            "frequentFlyerNumber",
+            "outbound",
+            "return"
+          ],
+          "properties": {
+            "confirmationCode": {
+              "type": "string"
+            },
+            "frequentFlyerNumber": {
+              "type": "string"
+            },
+            "outbound": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "flightNumber",
+                "airline",
+                "departure",
+                "arrival",
+                "duration",
+                "delay",
+                "boardingTime",
+                "boardingGroup",
+                "seat",
+                "class",
+                "aircraft",
+                "minutesToBoarding",
+                "mealService",
+                "entertainment",
+                "baggageAllowance"
+              ],
+              "properties": {
+                "aircraft": {
+                  "type": "string"
+                },
+                "airline": {
+                  "type": "string"
+                },
+                "arrival": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "airport",
+                    "city",
+                    "terminal",
+                    "gate",
+                    "scheduledTime",
+                    "actualTime",
+                    "timezone"
+                  ],
+                  "properties": {
+                    "actualTime": {
+                      "type": "string"
+                    },
+                    "airport": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "gate": {
+                      "type": "string"
+                    },
+                    "scheduledTime": {
+                      "type": "string"
+                    },
+                    "terminal": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "baggageAllowance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "carryOn",
+                    "checked",
+                    "maxWeight"
+                  ],
+                  "properties": {
+                    "carryOn": {
+                      "type": "integer"
+                    },
+                    "checked": {
+                      "type": "integer"
+                    },
+                    "maxWeight": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "boardingGroup": {
+                  "type": "string"
+                },
+                "boardingTime": {
+                  "type": "string"
+                },
+                "class": {
+                  "type": "string"
+                },
+                "delay": {
+                  "type": "string"
+                },
+                "departure": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "airport",
+                    "city",
+                    "terminal",
+                    "gate",
+                    "scheduledTime",
+                    "actualTime",
+                    "status",
+                    "timezone"
+                  ],
+                  "properties": {
+                    "actualTime": {
+                      "type": "string"
+                    },
+                    "airport": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "gate": {
+                      "type": "string"
+                    },
+                    "scheduledTime": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "terminal": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "duration": {
+                  "type": "string"
+                },
+                "entertainment": {
+                  "type": "string"
+                },
+                "flightNumber": {
+                  "type": "string"
+                },
+                "mealService": {
+                  "type": "string"
+                },
+                "minutesToBoarding": {
+                  "type": "integer"
+                },
+                "seat": {
+                  "type": "string"
+                }
+              }
+            },
+            "passengerName": {
+              "type": "string"
+            },
+            "return": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "flightNumber",
+                "airline",
+                "departure",
+                "arrival",
+                "duration",
+                "delay",
+                "boardingTime",
+                "boardingGroup",
+                "seat",
+                "class",
+                "aircraft",
+                "minutesToBoarding",
+                "mealService",
+                "entertainment",
+                "baggageAllowance"
+              ],
+              "properties": {
+                "aircraft": {
+                  "type": "string"
+                },
+                "airline": {
+                  "type": "string"
+                },
+                "arrival": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "airport",
+                    "city",
+                    "terminal",
+                    "gate",
+                    "scheduledTime",
+                    "actualTime",
+                    "timezone"
+                  ],
+                  "properties": {
+                    "actualTime": {
+                      "type": "string"
+                    },
+                    "airport": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "gate": {
+                      "type": "string"
+                    },
+                    "scheduledTime": {
+                      "type": "string"
+                    },
+                    "terminal": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "baggageAllowance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "carryOn",
+                    "checked",
+                    "maxWeight"
+                  ],
+                  "properties": {
+                    "carryOn": {
+                      "type": "integer"
+                    },
+                    "checked": {
+                      "type": "integer"
+                    },
+                    "maxWeight": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "boardingGroup": {
+                  "type": "string"
+                },
+                "boardingTime": {
+                  "type": "string"
+                },
+                "class": {
+                  "type": "string"
+                },
+                "delay": {
+                  "type": "null"
+                },
+                "departure": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "airport",
+                    "city",
+                    "terminal",
+                    "gate",
+                    "scheduledTime",
+                    "actualTime",
+                    "status",
+                    "timezone"
+                  ],
+                  "properties": {
+                    "actualTime": {
+                      "type": "string"
+                    },
+                    "airport": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "gate": {
+                      "type": "string"
+                    },
+                    "scheduledTime": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "terminal": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "duration": {
+                  "type": "string"
+                },
+                "entertainment": {
+                  "type": "string"
+                },
+                "flightNumber": {
+                  "type": "string"
+                },
+                "mealService": {
+                  "type": "string"
+                },
+                "minutesToBoarding": {
+                  "type": "null"
+                },
+                "seat": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "seatMap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "flightNumber",
+            "aircraft",
+            "totalRows",
+            "seatsPerRow",
+            "configuration",
+            "classes",
+            "emergencyExitRows",
+            "lavatories",
+            "galleys",
+            "passengerSeat"
+          ],
+          "properties": {
+            "aircraft": {
+              "type": "string"
+            },
+            "classes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "rows",
+                  "configuration",
+                  "features"
+                ],
+                "properties": {
+                  "configuration": {
+                    "type": "string"
+                  },
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            },
+            "configuration": {
+              "type": "string"
+            },
+            "emergencyExitRows": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "flightNumber": {
+              "type": "string"
+            },
+            "galleys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "lavatories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "location",
+                  "accessible"
+                ],
+                "properties": {
+                  "accessible": {
+                    "type": "boolean"
+                  },
+                  "location": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "passengerSeat": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "row",
+                "seat",
+                "type",
+                "features"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "row": {
+                  "type": "integer"
+                },
+                "seat": {
+                  "type": "string"
+                }
+              }
+            },
+            "seatsPerRow": {
+              "type": "integer"
+            },
+            "totalRows": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "parking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nearbyLots"
+      ],
+      "properties": {
+        "nearbyLots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "address",
+              "totalSpots",
+              "availableSpots",
+              "rate",
+              "maxDaily",
+              "distance",
+              "walkTime",
+              "type",
+              "height",
+              "ev",
+              "evSpots",
+              "evAvailable",
+              "hours",
+              "paymentMethods"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              },
+              "availableSpots": {
+                "type": "integer"
+              },
+              "distance": {
+                "type": "string"
+              },
+              "ev": {
+                "type": "boolean"
+              },
+              "evAvailable": {
+                "type": "integer"
+              },
+              "evSpots": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "string"
+              },
+              "hours": {
+                "type": "string"
+              },
+              "maxDaily": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "paymentMethods": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rate": {
+                "type": "string"
+              },
+              "totalSpots": {
+                "type": "integer"
+              },
+              "walkTime": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rideShare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentRide",
+        "recentRides"
+      ],
+      "properties": {
+        "currentRide": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "service",
+            "driver",
+            "eta",
+            "pickup",
+            "dropoff",
+            "estimatedFare",
+            "estimatedDuration",
+            "surgeMultiplier"
+          ],
+          "properties": {
+            "driver": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "rating",
+                "vehicle",
+                "color",
+                "licensePlate",
+                "phone"
+              ],
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "licensePlate": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": "number"
+                },
+                "vehicle": {
+                  "type": "string"
+                }
+              }
+            },
+            "dropoff": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "address",
+                "lat",
+                "lng"
+              ],
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "lat": {
+                  "type": "number"
+                },
+                "lng": {
+                  "type": "number"
+                }
+              }
+            },
+            "estimatedDuration": {
+              "type": "string"
+            },
+            "estimatedFare": {
+              "type": "string"
+            },
+            "eta": {
+              "type": "string"
+            },
+            "pickup": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "address",
+                "lat",
+                "lng"
+              ],
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "lat": {
+                  "type": "number"
+                },
+                "lng": {
+                  "type": "number"
+                }
+              }
+            },
+            "service": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "surgeMultiplier": {
+              "type": "number"
+            }
+          }
+        },
+        "recentRides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "date",
+              "service",
+              "pickup",
+              "dropoff",
+              "fare",
+              "tip",
+              "total",
+              "driver",
+              "rating",
+              "distance",
+              "duration"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "distance": {
+                "type": "string"
+              },
+              "driver": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "rating"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "rating": {
+                    "type": "number"
+                  }
+                }
+              },
+              "dropoff": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "address",
+                  "time"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  }
+                }
+              },
+              "duration": {
+                "type": "string"
+              },
+              "fare": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "pickup": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "address",
+                  "time"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  }
+                }
+              },
+              "rating": {
+                "type": "integer"
+              },
+              "service": {
+                "type": "string"
+              },
+              "tip": {
+                "type": "string"
+              },
+              "total": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ride_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "date",
+          "time",
+          "type",
+          "route",
+          "from",
+          "to",
+          "duration",
+          "distance",
+          "fare",
+          "payment_method",
+          "status"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "distance": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "fare": {
+            "type": "number"
+          },
+          "from": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "payment_method": {
+            "type": "string"
+          },
+          "route": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "service_alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alert_id",
+          "severity",
+          "type",
+          "affected_lines",
+          "message",
+          "start_time",
+          "estimated_end_time",
+          "impact",
+          "status"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "affected_lines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alert_id": {
+            "type": "string"
+          },
+          "estimated_end_time": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "start_time": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "station_details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "station_id",
+          "station_name",
+          "address",
+          "latitude",
+          "longitude",
+          "lines_served",
+          "nearby_attractions",
+          "facilities",
+          "accessibility_features",
+          "hours",
+          "staff_availability",
+          "parking"
+        ],
+        "properties": {
+          "accessibility_features": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "accessible_entrance",
+              "accessible_restrooms",
+              "braille_signage",
+              "audio_announcements",
+              "tactile_paving",
+              "elevator_locations"
+            ],
+            "properties": {
+              "accessible_entrance": {
+                "type": "string"
+              },
+              "accessible_restrooms": {
+                "type": "boolean"
+              },
+              "audio_announcements": {
+                "type": "boolean"
+              },
+              "braille_signage": {
+                "type": "boolean"
+              },
+              "elevator_locations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tactile_paving": {
+                "type": "boolean"
+              }
+            }
+          },
+          "address": {
+            "type": "string"
+          },
+          "facilities": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wheelchair_accessible",
+              "elevators",
+              "escalators",
+              "restrooms",
+              "water_fountains",
+              "bike_racks"
+            ],
+            "properties": {
+              "bike_racks": {
+                "type": "boolean"
+              },
+              "elevators": {
+                "type": "boolean"
+              },
+              "escalators": {
+                "type": "boolean"
+              },
+              "restrooms": {
+                "type": "boolean"
+              },
+              "water_fountains": {
+                "type": "boolean"
+              },
+              "wheelchair_accessible": {
+                "type": "boolean"
+              }
+            }
+          },
+          "hours": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "lines_served": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "nearby_attractions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parking": {
+            "type": "string"
+          },
+          "staff_availability": {
+            "type": "string"
+          },
+          "station_id": {
+            "type": "string"
+          },
+          "station_name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "subway_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line",
+          "direction",
+          "next_trains",
+          "stops",
+          "status"
+        ],
+        "properties": {
+          "direction": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "next_trains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "time",
+                "destination",
+                "stops",
+                "vehicle_id",
+                "capacity",
+                "current_load"
+              ],
+              "properties": {
+                "capacity": {
+                  "type": "integer"
+                },
+                "current_load": {
+                  "type": "integer"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "stops": {
+                  "type": "integer"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "vehicle_id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overallLevel",
+        "congestionScore",
+        "incidents",
+        "majorRoutes"
+      ],
+      "properties": {
+        "congestionScore": {
+          "type": "number"
+        },
+        "incidents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "location",
+              "delay",
+              "severity",
+              "lanesBlocked",
+              "reportedAt",
+              "estimatedClearance",
+              "description"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "delay": {
+                "type": "string"
+              },
+              "estimatedClearance": {
+                "type": "string"
+              },
+              "lanesBlocked": {
+                "type": "integer"
+              },
+              "location": {
+                "type": "string"
+              },
+              "reportedAt": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "majorRoutes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "speed",
+              "normalSpeed",
+              "congestion",
+              "speedHistory"
+            ],
+            "properties": {
+              "congestion": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "normalSpeed": {
+                "type": "integer"
+              },
+              "speed": {
+                "type": "integer"
+              },
+              "speedHistory": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "hour",
+                    "speed"
+                  ],
+                  "properties": {
+                    "hour": {
+                      "type": "string"
+                    },
+                    "speed": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "overallLevel": {
+          "type": "string"
+        }
+      }
+    },
+    "trainDepartures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "train",
+          "destination",
+          "scheduledTime",
+          "actualTime",
+          "status",
+          "platform",
+          "stops",
+          "type",
+          "bikes",
+          "wifi",
+          "stopsList"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "actualTime": {
+            "type": "string"
+          },
+          "bikes": {
+            "type": "boolean"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "scheduledTime": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "stops": {
+            "type": "integer"
+          },
+          "stopsList": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "station",
+                "arrival",
+                "departure"
+              ],
+              "properties": {
+                "arrival": {
+                  "type": "string"
+                },
+                "departure": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "station": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "train": {
+            "type": "string"
+          },
+          "wifi": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "transit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nearestStop",
+        "lines",
+        "serviceAlerts"
+      ],
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "line",
+              "direction",
+              "arrivals",
+              "status",
+              "color",
+              "vehicleId",
+              "occupancy"
+            ],
+            "properties": {
+              "arrivals": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "color": {
+                "type": "string"
+              },
+              "delay": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "occupancy": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "vehicleId": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "nearestStop": {
+          "type": "string"
+        },
+        "serviceAlerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "line",
+              "severity",
+              "title",
+              "description",
+              "startDate",
+              "endDate",
+              "affectedStops"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "affectedStops": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date"
+                  }
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "startDate": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}

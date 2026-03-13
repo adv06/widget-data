@@ -1,0 +1,2379 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Time Data",
+  "description": "JSON Schema for time data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "worldClocks",
+    "alarms",
+    "timers",
+    "stopwatch",
+    "countdowns",
+    "sunriseSunset",
+    "holidaysByCountry",
+    "timezoneConverter",
+    "dstTransitions",
+    "meetingScheduler",
+    "timerHistory",
+    "stopwatchHistory",
+    "timeZoneDatabase",
+    "timelineEvents",
+    "pomodoroStats",
+    "worldClockGroups",
+    "sleepSchedule",
+    "additionalHolidays",
+    "screenTimeByHour",
+    "screenTimeHistory",
+    "alarmHistory",
+    "sunriseSunsetForecast",
+    "moonPhases",
+    "timerPresets",
+    "timeTracking",
+    "focusModeSchedule",
+    "productivityInsights",
+    "bedtimeReminder",
+    "dateCalculator",
+    "weeklyAlarmStats",
+    "timerUsageByCategory",
+    "dailyRoutine",
+    "anniversaries",
+    "historicalEvents",
+    "clockStyles",
+    "calendarSystems",
+    "epochTimestamps",
+    "timeCapsulesOpening"
+  ],
+  "properties": {
+    "additionalHolidays": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "India",
+        "Germany",
+        "Brazil",
+        "South Korea",
+        "France",
+        "Mexico",
+        "Singapore",
+        "UAE"
+      ],
+      "properties": {
+        "Brazil": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "France": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "Germany": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "India": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "Mexico": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "Singapore": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "South Korea": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "UAE": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "alarmHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "alarm",
+          "scheduledTime",
+          "actualDismissTime",
+          "snoozeCount",
+          "method"
+        ],
+        "properties": {
+          "actualDismissTime": {
+            "type": "string"
+          },
+          "alarm": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "method": {
+            "type": "string"
+          },
+          "scheduledTime": {
+            "type": "string"
+          },
+          "snoozeCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "alarms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "time",
+          "isEnabled",
+          "repeat",
+          "sound",
+          "snoozeCount",
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "isEnabled": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "lastTriggered": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "repeat": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "snoozeCount": {
+            "type": "integer"
+          },
+          "sound": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "anniversaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "date",
+          "daysUntil",
+          "years",
+          "reminder"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "daysUntil": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "reminder": {
+            "type": "boolean"
+          },
+          "years": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "bedtimeReminder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "reminderTime",
+        "targetBedtime",
+        "targetWakeTime",
+        "windDownActivities",
+        "screenDimTime",
+        "nightShiftEnabled",
+        "nightShiftStart",
+        "nightShiftEnd",
+        "doNotDisturbEnabled",
+        "doNotDisturbStart",
+        "doNotDisturbEnd",
+        "allowedContacts",
+        "sleepSoundEnabled",
+        "sleepSound",
+        "sleepSoundDuration",
+        "sleepSoundFadeOut"
+      ],
+      "properties": {
+        "allowedContacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "doNotDisturbEnabled": {
+          "type": "boolean"
+        },
+        "doNotDisturbEnd": {
+          "type": "string"
+        },
+        "doNotDisturbStart": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "nightShiftEnabled": {
+          "type": "boolean"
+        },
+        "nightShiftEnd": {
+          "type": "string"
+        },
+        "nightShiftStart": {
+          "type": "string"
+        },
+        "reminderTime": {
+          "type": "string"
+        },
+        "screenDimTime": {
+          "type": "string"
+        },
+        "sleepSound": {
+          "type": "string"
+        },
+        "sleepSoundDuration": {
+          "type": "string"
+        },
+        "sleepSoundEnabled": {
+          "type": "boolean"
+        },
+        "sleepSoundFadeOut": {
+          "type": "boolean"
+        },
+        "targetBedtime": {
+          "type": "string"
+        },
+        "targetWakeTime": {
+          "type": "string"
+        },
+        "windDownActivities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "calendarSystems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "system",
+          "date",
+          "dayOfYear"
+        ],
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "dayOfYear": {
+            "type": "integer"
+          },
+          "system": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clockStyles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "format",
+          "showSeconds",
+          "font",
+          "color"
+        ],
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "font": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "showSeconds": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "countdowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "targetDate",
+          "daysRemaining",
+          "emoji",
+          "category",
+          "createdDate",
+          "notes",
+          "milestones",
+          "id"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "createdDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "daysRemaining": {
+            "type": "integer"
+          },
+          "emoji": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "completed",
+                "date"
+              ],
+              "properties": {
+                "completed": {
+                  "type": "boolean"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "targetDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "dailyRoutine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "morning",
+        "afternoon",
+        "evening"
+      ],
+      "properties": {
+        "afternoon": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "activity",
+              "duration",
+              "category"
+            ],
+            "properties": {
+              "activity": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "evening": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "activity",
+              "duration",
+              "category"
+            ],
+            "properties": {
+              "activity": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "morning": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "time",
+              "activity",
+              "duration",
+              "category"
+            ],
+            "properties": {
+              "activity": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dateCalculator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recentCalculations"
+      ],
+      "properties": {
+        "recentCalculations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "days",
+              "label"
+            ],
+            "properties": {
+              "days": {
+                "type": "integer"
+              },
+              "from": {
+                "type": "string",
+                "format": "date"
+              },
+              "label": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dstTransitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "timezone",
+          "name",
+          "springForward",
+          "fallBack"
+        ],
+        "properties": {
+          "fallBack": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "time",
+              "description"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "springForward": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "time",
+              "description"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          },
+          "timezone": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "epochTimestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currentUnix",
+        "currentISO",
+        "milestones"
+      ],
+      "properties": {
+        "currentISO": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "currentUnix": {
+          "type": "integer"
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "timestamp",
+              "date"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "label": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "focusModeSchedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "startTime",
+          "endTime",
+          "days",
+          "isActive",
+          "silenceNotifications",
+          "allowedApps",
+          "blockedApps"
+        ],
+        "properties": {
+          "allowedApps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blockedApps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "silenceNotifications": {
+            "type": "boolean"
+          },
+          "startTime": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "historicalEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "year",
+          "event"
+        ],
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "holidaysByCountry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "United States",
+        "United Kingdom",
+        "Japan",
+        "Australia"
+      ],
+      "properties": {
+        "Australia": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "Japan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "United Kingdom": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "United States": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "date",
+              "isPublicHoliday",
+              "observance"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "isPublicHoliday": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": "string"
+              },
+              "observance": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "meetingScheduler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participants",
+        "suggestedSlots"
+      ],
+      "properties": {
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "timezone",
+              "workingHours",
+              "email",
+              "role"
+            ],
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "timezone": {
+                "type": "string"
+              },
+              "workingHours": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "properties": {
+                  "end": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "suggestedSlots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "utcTime",
+              "duration",
+              "overlapMinutes",
+              "participantsAvailable",
+              "conflicts"
+            ],
+            "properties": {
+              "conflicts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "duration": {
+                "type": "integer"
+              },
+              "overlapMinutes": {
+                "type": "integer"
+              },
+              "participantsAvailable": {
+                "type": "integer"
+              },
+              "utcTime": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "moonPhases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "phase",
+          "illumination",
+          "moonrise",
+          "moonset"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "illumination": {
+            "type": "integer"
+          },
+          "moonrise": {
+            "type": "string"
+          },
+          "moonset": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pomodoroStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "today",
+        "thisWeek",
+        "thisMonth",
+        "dailyHistory",
+        "streaks"
+      ],
+      "properties": {
+        "dailyHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "completed",
+              "focusMinutes"
+            ],
+            "properties": {
+              "completed": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "focusMinutes": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "streaks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "current",
+            "longest",
+            "startDate"
+          ],
+          "properties": {
+            "current": {
+              "type": "integer"
+            },
+            "longest": {
+              "type": "integer"
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "thisMonth": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "completed",
+            "total",
+            "focusMinutes",
+            "breakMinutes"
+          ],
+          "properties": {
+            "breakMinutes": {
+              "type": "integer"
+            },
+            "completed": {
+              "type": "integer"
+            },
+            "focusMinutes": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        },
+        "thisWeek": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "completed",
+            "total",
+            "focusMinutes",
+            "breakMinutes"
+          ],
+          "properties": {
+            "breakMinutes": {
+              "type": "integer"
+            },
+            "completed": {
+              "type": "integer"
+            },
+            "focusMinutes": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        },
+        "today": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "completed",
+            "total",
+            "focusMinutes",
+            "breakMinutes"
+          ],
+          "properties": {
+            "breakMinutes": {
+              "type": "integer"
+            },
+            "completed": {
+              "type": "integer"
+            },
+            "focusMinutes": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "productivityInsights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "avgDailyFocusMinutes",
+        "avgDailyMeetingMinutes",
+        "peakProductivityHour",
+        "leastProductiveHour",
+        "avgSnoozeCount",
+        "onTimeAlarmDismissal",
+        "timerCompletionRate",
+        "weekdayAvgScreenTime",
+        "weekendAvgScreenTime",
+        "mostUsedTimerCategory",
+        "avgPomodorosPerDay",
+        "streakData",
+        "weeklyTrends"
+      ],
+      "properties": {
+        "avgDailyFocusMinutes": {
+          "type": "integer"
+        },
+        "avgDailyMeetingMinutes": {
+          "type": "integer"
+        },
+        "avgPomodorosPerDay": {
+          "type": "number"
+        },
+        "avgSnoozeCount": {
+          "type": "number"
+        },
+        "leastProductiveHour": {
+          "type": "string"
+        },
+        "mostUsedTimerCategory": {
+          "type": "string"
+        },
+        "onTimeAlarmDismissal": {
+          "type": "number"
+        },
+        "peakProductivityHour": {
+          "type": "string"
+        },
+        "streakData": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currentMorningRoutineStreak",
+            "longestMorningRoutineStreak",
+            "currentMeditationStreak",
+            "longestMeditationStreak",
+            "currentExerciseStreak",
+            "longestExerciseStreak"
+          ],
+          "properties": {
+            "currentExerciseStreak": {
+              "type": "integer"
+            },
+            "currentMeditationStreak": {
+              "type": "integer"
+            },
+            "currentMorningRoutineStreak": {
+              "type": "integer"
+            },
+            "longestExerciseStreak": {
+              "type": "integer"
+            },
+            "longestMeditationStreak": {
+              "type": "integer"
+            },
+            "longestMorningRoutineStreak": {
+              "type": "integer"
+            }
+          }
+        },
+        "timerCompletionRate": {
+          "type": "number"
+        },
+        "weekdayAvgScreenTime": {
+          "type": "integer"
+        },
+        "weekendAvgScreenTime": {
+          "type": "integer"
+        },
+        "weeklyTrends": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "week",
+              "focusScore",
+              "meetingLoad",
+              "alarmCompliance",
+              "timerUsage"
+            ],
+            "properties": {
+              "alarmCompliance": {
+                "type": "number"
+              },
+              "focusScore": {
+                "type": "integer"
+              },
+              "meetingLoad": {
+                "type": "string"
+              },
+              "timerUsage": {
+                "type": "integer"
+              },
+              "week": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "screenTimeByHour": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hour",
+          "minutes"
+        ],
+        "properties": {
+          "hour": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "screenTimeHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "totalMinutes",
+          "pickups",
+          "firstPickup",
+          "longestSession"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "firstPickup": {
+            "type": "string"
+          },
+          "longestSession": {
+            "type": "integer"
+          },
+          "pickups": {
+            "type": "integer"
+          },
+          "totalMinutes": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "sleepSchedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetBedtime",
+        "targetWakeTime",
+        "targetSleepHours",
+        "history"
+      ],
+      "properties": {
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "bedtime",
+              "wakeTime",
+              "sleepHours",
+              "quality"
+            ],
+            "properties": {
+              "bedtime": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "quality": {
+                "type": "string"
+              },
+              "sleepHours": {
+                "type": "number"
+              },
+              "wakeTime": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "targetBedtime": {
+          "type": "string"
+        },
+        "targetSleepHours": {
+          "type": "number"
+        },
+        "targetWakeTime": {
+          "type": "string"
+        }
+      }
+    },
+    "stopwatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elapsed",
+        "isRunning",
+        "laps"
+      ],
+      "properties": {
+        "elapsed": {
+          "type": "string"
+        },
+        "isRunning": {
+          "type": "boolean"
+        },
+        "laps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lap",
+              "time",
+              "split"
+            ],
+            "properties": {
+              "lap": {
+                "type": "integer"
+              },
+              "split": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "stopwatchHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "activity",
+          "totalTime",
+          "lapCount",
+          "bestLap",
+          "worstLap",
+          "avgLap"
+        ],
+        "properties": {
+          "activity": {
+            "type": "string"
+          },
+          "avgLap": {
+            "type": "string"
+          },
+          "bestLap": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "lapCount": {
+            "type": "integer"
+          },
+          "totalTime": {
+            "type": "string"
+          },
+          "worstLap": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sunriseSunset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "sunrise",
+        "sunset",
+        "dayLength",
+        "solarNoon",
+        "goldenHour",
+        "civilTwilight",
+        "history",
+        "astronomicalEvents"
+      ],
+      "properties": {
+        "astronomicalEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "event",
+              "description",
+              "time"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "event": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "civilTwilight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dawn",
+            "dusk"
+          ],
+          "properties": {
+            "dawn": {
+              "type": "string"
+            },
+            "dusk": {
+              "type": "string"
+            }
+          }
+        },
+        "dayLength": {
+          "type": "string"
+        },
+        "goldenHour": {
+          "type": "string"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "sunrise",
+              "sunset",
+              "dayLength"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "dayLength": {
+                "type": "string"
+              },
+              "sunrise": {
+                "type": "string"
+              },
+              "sunset": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "location": {
+          "type": "string"
+        },
+        "solarNoon": {
+          "type": "string"
+        },
+        "sunrise": {
+          "type": "string"
+        },
+        "sunset": {
+          "type": "string"
+        }
+      }
+    },
+    "sunriseSunsetForecast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "sunrise",
+          "sunset",
+          "dayLength",
+          "solarNoon"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "dayLength": {
+            "type": "string"
+          },
+          "solarNoon": {
+            "type": "string"
+          },
+          "sunrise": {
+            "type": "string"
+          },
+          "sunset": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timeCapsulesOpening": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "sealedDate",
+          "openDate",
+          "daysRemaining",
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "integer"
+          },
+          "daysRemaining": {
+            "type": "integer"
+          },
+          "label": {
+            "type": "string"
+          },
+          "openDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "sealedDate": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "timeTracking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "today",
+        "weekHistory",
+        "monthHistory"
+      ],
+      "properties": {
+        "monthHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "week",
+              "deepWork",
+              "meetings",
+              "communication",
+              "admin",
+              "learning",
+              "breaks"
+            ],
+            "properties": {
+              "admin": {
+                "type": "integer"
+              },
+              "breaks": {
+                "type": "integer"
+              },
+              "communication": {
+                "type": "integer"
+              },
+              "deepWork": {
+                "type": "integer"
+              },
+              "learning": {
+                "type": "integer"
+              },
+              "meetings": {
+                "type": "integer"
+              },
+              "week": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "today": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "totalTracked",
+            "categories"
+          ],
+          "properties": {
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "minutes",
+                  "color"
+                ],
+                "properties": {
+                  "color": {
+                    "type": "string"
+                  },
+                  "minutes": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "totalTracked": {
+              "type": "string"
+            }
+          }
+        },
+        "weekHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "deepWork",
+              "meetings",
+              "communication",
+              "admin",
+              "learning",
+              "breaks"
+            ],
+            "properties": {
+              "admin": {
+                "type": "integer"
+              },
+              "breaks": {
+                "type": "integer"
+              },
+              "communication": {
+                "type": "integer"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "deepWork": {
+                "type": "integer"
+              },
+              "learning": {
+                "type": "integer"
+              },
+              "meetings": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "timeZoneDatabase": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "region",
+          "zones"
+        ],
+        "properties": {
+          "region": {
+            "type": "string"
+          },
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "utcOffset",
+                "dstOffset",
+                "observesDST",
+                "abbreviation",
+                "cities"
+              ],
+              "properties": {
+                "abbreviation": {
+                  "type": "string"
+                },
+                "cities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "dstOffset": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "observesDST": {
+                  "type": "boolean"
+                },
+                "utcOffset": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "timelineEvents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "time",
+          "event",
+          "category",
+          "icon"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timerHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "duration",
+          "completedAt",
+          "category",
+          "wasCompleted"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "wasCompleted": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "timerPresets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "duration",
+          "category",
+          "useCount",
+          "icon"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "useCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "timerUsageByCategory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "totalTimers",
+          "totalMinutes",
+          "avgDuration",
+          "completionRate",
+          "mostUsedPreset"
+        ],
+        "properties": {
+          "avgDuration": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "completionRate": {
+            "type": "number"
+          },
+          "mostUsedPreset": {
+            "type": "string"
+          },
+          "totalMinutes": {
+            "type": "integer"
+          },
+          "totalTimers": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "timers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "duration",
+          "remaining",
+          "isRunning",
+          "isPaused",
+          "category",
+          "id"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "isPaused": {
+            "type": "boolean"
+          },
+          "isRunning": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "remaining": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timezoneConverter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "offsetDifference"
+        ],
+        "properties": {
+          "from": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "city",
+              "timezone",
+              "offset"
+            ],
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "string"
+              },
+              "timezone": {
+                "type": "string"
+              }
+            }
+          },
+          "offsetDifference": {
+            "type": "string"
+          },
+          "to": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "city",
+              "timezone",
+              "offset"
+            ],
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "string"
+              },
+              "timezone": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "weeklyAlarmStats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "week",
+          "totalAlarms",
+          "dismissed",
+          "snoozed",
+          "avgSnoozeCount",
+          "avgDismissDelay",
+          "onTimeRate"
+        ],
+        "properties": {
+          "avgDismissDelay": {
+            "type": "string"
+          },
+          "avgSnoozeCount": {
+            "type": "number"
+          },
+          "dismissed": {
+            "type": "integer"
+          },
+          "onTimeRate": {
+            "type": "number"
+          },
+          "snoozed": {
+            "type": "integer"
+          },
+          "totalAlarms": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "worldClockGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "clocks"
+        ],
+        "properties": {
+          "clocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "city",
+                "timezone",
+                "person",
+                "role"
+              ],
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "person": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "timezone": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "worldClocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "city",
+          "timezone",
+          "abbreviation",
+          "offset",
+          "time",
+          "date",
+          "isDaytime",
+          "population",
+          "country",
+          "countryCode",
+          "flag",
+          "currentWeather"
+        ],
+        "properties": {
+          "abbreviation": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "currentWeather": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "temp",
+              "tempUnit",
+              "condition"
+            ],
+            "properties": {
+              "condition": {
+                "type": "string"
+              },
+              "temp": {
+                "type": "integer"
+              },
+              "tempUnit": {
+                "type": "string"
+              }
+            }
+          },
+          "date": {
+            "type": "string"
+          },
+          "flag": {
+            "type": "string"
+          },
+          "isDaytime": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "string"
+          },
+          "population": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "dataset",
+        "generatedAt",
+        "recordCounts"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recordCounts": {
+          "type": "object"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "../_common/event.schema.json"
+      }
+    }
+  }
+}
